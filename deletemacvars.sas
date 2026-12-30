@@ -1,16 +1,18 @@
+/***************************************************************************
+  deletemacvars.sas
+  Purpose: Delete macro variables from the global symbol table.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %deletemacvars(?)
+ ***************************************************************************/
 %macro deletemacvars(Prefix,Keep);
-/********************************************************************
- Created by Mark Jordan @SASJedi http://go.sas.com/jedi
- Save the macro source code file (deletemacvars.sas) in the AUTOCALL path. 
- Call the macro with ? as the parameter for usage and syntax
- Published 2/18/2019
- https://raw.githubusercontent.com/SASJedi/jedi-sas-tricks/master/deletemacvars.sas
-********************************************************************/
 %local UserMacroVariables ls;
 %let MsgType=NOTE;
 %if %superq(Prefix)=? %then %do;
 %Syntax:
-   %put &MsgType: *&SYSMACRONAME Documentation: ***************************************;
+   %put &MsgType: &SYSMACRONAME macro help:;
    %put;
    %put &MsgType- Purpose: Deletes macro variables from the global symbol table.;
    %put;

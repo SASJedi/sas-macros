@@ -1,8 +1,13 @@
+/***************************************************************************
+  fileexist.sas
+  Purpose: Return 1 if an external file exists, 0 if not.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %fileexist(?)
+ ***************************************************************************/
 %macro fileexist(fname);
-   /***************************************************************************
-    Created by Mark Jordan - http://go.sas.com/jedi
-    This macro program (fileexist.sas) should be placed in your AUTOCALL path.
-   ***************************************************************************/
    %let type=NOTE;
    %if %superq(fname)=? %then %goto syntax;
    %if %superq(fname)= %then
@@ -14,7 +19,7 @@
          %PUT;
 
    %syntax:
-         %PUT &TYPE:  *&SYSMACRONAME Documentation *******************************;
+         %PUT &TYPE: &SYSMACRONAME macro help:;
          %PUT &TYPE-;
          %PUT &TYPE-  Returns 1 if the external file exists, 0 if not;
          %PUT &TYPE-;

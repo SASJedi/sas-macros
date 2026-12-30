@@ -1,3 +1,12 @@
+/***************************************************************************
+  renamecol.sas
+  Purpose: Rename, relabel, or reformat columns in a data set.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %renameCol(?)
+ ***************************************************************************/
 %macro renameCol(dsn,rename,label,format);
    %local lib i msgtype;
    %let msgtype=NOTE;
@@ -7,7 +16,7 @@
       %put &msgtype: You must specify a data set name;
       %put &msgtype-;
    %syntax:
-      %put &msgtype: &SYSMACRONAME macro help document:;
+      %put &msgtype: &SYSMACRONAME macro help:;
       %put &msgtype- Purpose: Renames a column or columns in a dataset.;
       %put &msgtype-;
       %put &msgtype- Syntax: %nrstr(%%)&SYSMACRONAME(dsn<,rename,label,format>);

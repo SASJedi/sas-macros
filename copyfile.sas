@@ -1,3 +1,12 @@
+/***************************************************************************
+  copyfile.sas
+  Purpose: Copy a source file to another location.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %copyfile(?)
+ ***************************************************************************/
 %macro copyfile(src, tgt);
 	%let msgtype=NOTE;
 /****** Begin self-documentation code ********/
@@ -6,7 +15,7 @@
 %syntax:
 			%let msgtype=NOTE;
 			%put %nrstr();
-			%put &msgtype: * &SYSMACRONAME HELP *************************************;
+			%put &msgtype: &SYSMACRONAME macro help:;
 			%put %nrstr();
 			%put &msgtype- Purpose: Copies a source file to another location.;
 			%put &msgtype- Syntax: %nrstr(%%)&SYSMACRONAME(src,tgt);

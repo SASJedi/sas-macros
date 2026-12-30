@@ -1,11 +1,13 @@
+/***************************************************************************
+  droplist.sas
+  Purpose: Store a delimited list of variables whose values are all missing.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %droplist(?)
+ ***************************************************************************/
 %macro droplist(dsn,listvar,delim);
-/******************************************************************************
-   Created by Mark Jordan - http://go.sas.com/jedi
-   Last Modified: 2020-06-16
-   This macro program (fileattribs.sas) should be placed in your AUTOCALL path.
-   Dependencies on other custom macros:
-    - none
-******************************************************************************/
    %local DropList DS LIB Rows;
    %let MSGTYPE=NOTE;
    %if %superq(dsn)=? %then %goto syntax;
@@ -18,7 +20,7 @@
 
    %syntax:
          %PUT;
-         %PUT &MSGTYPE:  *&SYSMACRONAME MACRO Documentation *******************************;
+         %PUT &MSGTYPE: &SYSMACRONAME macro help:;
          %PUT;
          %PUT &MSGTYPE- This macro returns a delimited list containing the names of all;
          %PUT &MSGTYPE- variables in a data with all values missing.;

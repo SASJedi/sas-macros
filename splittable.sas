@@ -1,3 +1,12 @@
+/***************************************************************************
+  splittable.sas
+  Purpose: Split a table into subsets based on values in a column.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %SplitTable(?)
+ ***************************************************************************/
 %macro SplitTable(table,column,keep,outlib);
    %local msgtype libname memname type prefix maxval stop;
    /* Begin Self-documentation parameter validation code */
@@ -10,7 +19,7 @@
          %put &MSGTYPE- No table specified. Both table and column are required.;
 
    %syntax:
-         %put &MSGTYPE: &SYSMACRONAME Syntax *****************;
+         %put &MSGTYPE: &SYSMACRONAME macro help:;
          %put &MSGTYPE- Purpose: Splits a table into subsets based on the;
          %put &MSGTYPE- values found in a column.;
          %put;

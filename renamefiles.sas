@@ -1,9 +1,13 @@
-%macro renameFiles(dir,regex,ext,sub,test)/ minoperator;
-  /***************************************************************************
-   Created by Mark Jordan - http://go.sas.com/jedi
-   The macro program (renamefiles.sas) should be placed in your AUTOCALL path.
-   Also requires macro program renamefile.sas in autocall path.
+/***************************************************************************
+  renamefiles.sas
+  Purpose: Rename files in a directory using a regular expression.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: renamefile.sas
+  Help: %renameFiles(?)
  ***************************************************************************/
+%macro renameFiles(dir,regex,ext,sub,test)/ minoperator;
    %local fileref rc did i n memname didc cmd nummem slash;
    %let MSGTYPE=NOTE;
    %if %superq(dir)=? %then %goto syntax;
@@ -13,7 +17,7 @@
       %PUT &MSGTYPE: &SYSMACRONAME ERROR: DIR parameter is required.;
    %syntax:
       %PUT ;
-      %PUT &MSGTYPE: *&SYSMACRONAME Documentation *******************************;
+      %PUT &MSGTYPE: &SYSMACRONAME macro help:;
       %PUT &MSGTYPE-;
       %PUT &MSGTYPE-  Renames files in the specified directory.;
       %PUT &MSGTYPE-;

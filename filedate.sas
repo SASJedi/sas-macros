@@ -1,8 +1,13 @@
+/***************************************************************************
+  filedate.sas
+  Purpose: Return the date an external file was last modified.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %filedate(?)
+ ***************************************************************************/
 %macro filedate(fname,format);
-   /***************************************************************************
-    Created by Mark Jordan - http://go.sas.com/jedi
-    This macro program (filedate.sas) should be placed in your AUTOCALL path.
-   ***************************************************************************/
    %local fileref rc did n memname didc file dir FileDate type;
    %let type=NOTE;
    %if %superq(fname)=? %then %goto syntax;
@@ -15,7 +20,7 @@
          %put;
 
    %syntax:
-         %PUT &TYPE:  *&SYSMACRONAME Documentation *************************************;
+         %PUT &TYPE: &SYSMACRONAME macro help:;
          %PUT &TYPE-;
          %PUT &TYPE-  Returns the date an external file was last modified;
          %PUT &TYPE-;

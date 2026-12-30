@@ -1,15 +1,17 @@
-﻿%macro BenchmarkReport(dsn,FileName1,FileName2,TimesToRun,Details);
-  /***************************************************************************
-   Created by Mark Jordan: http://go.sas.com/jedi or Twitter @SASJedi
-   This macro program (benchmarkreport.sas) should be placed in your AUTOCALL 
-   path. It is required to suport the %benchmark macro. It is not designed
-   to be called by itself, so has minimal parameter checking and error
-   message capability.
-  ***************************************************************************/
+/***************************************************************************
+  benchmarkreport.sas
+  Purpose: Report benchmark results produced by %benchmarkparse.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %BenchmarkReport(?)
+ ***************************************************************************/
+%macro BenchmarkReport(dsn,FileName1,FileName2,TimesToRun,Details);
    %let MSGTYPE=NOTE;
    %if %superq(dsn)=? %then
       %do;
-         %PUT &MSGTYPE:  *BenchmarkReport MACRO Documentation *******************************;
+         %PUT &MSGTYPE: &SYSMACRONAME macro help:;
          %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&SYSMACRONAME(dsn,FileName1,FileName2,TimesToRun<,Details>);
          %PUT &MSGTYPE-     DSN=Name of the data set produced by the benchmarkparse macro;
          %PUT &MSGTYPE-         Default: work.logparse_data;

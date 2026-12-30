@@ -1,5 +1,13 @@
+/***************************************************************************
+  exist.sas
+  Purpose: Return 1 if a library member exists, 0 if not, or . on error.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %exist(?)
+ ***************************************************************************/
 %macro exist(memname,memtype)/minoperator mindelimiter='|';
-	/* Setup */
 	%local MsgType dsid memtypenum position;
 	%let MsgType=NOTE;
 	
@@ -7,7 +15,7 @@
 	%if %superq(memname)=? %then %do;
 	%Syntax:
 	   %put &MsgType- ;
-	   %put &MsgType: &SYSMACRONAME documentation:;
+	   %put &MsgType: &SYSMACRONAME macro help:;
 	   %put &MsgType- ;
 	   %put &MsgType- Purpose: Check that a dataset exists.;
 	   %put &MsgType- ;

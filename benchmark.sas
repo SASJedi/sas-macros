@@ -1,15 +1,16 @@
-﻿%macro Benchmark(ProgramFile1,ProgramFile2,TimesToRun,Details);
-  /***************************************************************************
-   Created by Mark Jordan: http://go.sas.com/jedi or Twitter @SASJedi
-   This macro program (benchmark.sas) should be placed in your AUTOCALL path, 
-   along with the supporting macro programs:
-   1. benchmarkreport.sas
-   2. logparse.sas
-   3. passinfo.sas 
-  ***************************************************************************/
+/***************************************************************************
+  benchmark.sas
+  Purpose: Compare elapsed time, CPU time, and memory for two SAS programs.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: benchmarkreport.sas, benchmarkparse.sas, passinfo.sas
+  Help: %Benchmark(?)
+ ***************************************************************************/
+%macro Benchmark(ProgramFile1,ProgramFile2,TimesToRun,Details);
 %let MSGTYPE=NOTE;
 %if %superq(ProgramFile1)=? %then %do;
-   %PUT &MSGTYPE:  *&SYSMACRONAME Documentation *******************************;
+   %PUT &MSGTYPE: &SYSMACRONAME macro help:;
 %syntax: %put;
    %PUT &MSGTYPE-  SYNTAX: %NRSTR(%benchmark%(ProgramFile1,ProgramFile2,TimesToRun,Details%));
    %PUT &MSGTYPE-     ProgramFile1=Fully qualified filename of first program;
@@ -102,16 +103,16 @@ options xwait;
 
 %BenchmarkReport(work.logparse_data,%qscan(%SUPERQ(ProgramFile1),-1,%str(/\)),%qscan(%SUPERQ(ProgramFile2),-1,%str(/\)),%SUPERQ(TimesToRun))
 %mend BenchMark;
-/******************************************************************
-*
-* The %PASSINFO macro prints session information to the SAS log
-* for performance analysis.
-* 
-* See the README file for instructions.
-*
-*******************************************************************/
 
-
+/***************************************************************************
+  passinfo (defined in benchmark.sas)
+  Purpose: Print session information to the SAS log for performance analysis.
+  Created by SAS support sample, adapted in this library
+  Last Modified: 2026-12-30
+  AUTOCALL: compiled with benchmark.sas
+  Dependencies: none
+  Help: %passinfo(?)
+ ***************************************************************************/
 %macro passinfo(help);
   %if %superq(help)=? %then %do;
      %put;

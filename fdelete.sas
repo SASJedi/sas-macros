@@ -1,10 +1,19 @@
+/***************************************************************************
+  fdelete.sas
+  Purpose: Delete an external file.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %fdelete(?)
+ ***************************************************************************/
 %macro fdelete(fname);
 %local rc fileref MsgType;
 %let MsgType=NOTE;
 %if %superq(fname)=? %then %do;
 %Syntax:
    %put;
-   %put &MsgType: &SYSMACRONAME documentation:;
+   %put &MsgType: &SYSMACRONAME macro help:;
    %put &MsgType- Purpose: Delete a file;
    %put &MsgType- Syntax: %nrstr(%%)&SYSMACRONAME(fname);
    %put &MsgType-    fname:  Fully-qualified file name.;

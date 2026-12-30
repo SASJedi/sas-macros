@@ -1,9 +1,13 @@
+/***************************************************************************
+  listrepofiles.sas
+  Purpose: List files in a GitHub repository branch.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %listRepoFiles(?)
+ ***************************************************************************/
 %macro listRepoFiles(user,repo,branch,extension,proxyhost=,proxyport=,proxyusername=,proxypassword=);
- /***************************************************************************
-   Created by Mark Jordan: http://go.sas.com/jedi or Twitter @SASJedi
-	Updated 2/4/2022 to add proxy options
-   This macro program can be placed in your AUTOCALL path. 
-  ***************************************************************************/
 %local MSGTYPE RC parm1 parm2 parm3 parm4 parm5 parm6 parm7 parm8 parm9;
 %let MSGTYPE=NOTE;
 %let parm1=user;
@@ -16,7 +20,7 @@
 %let parm8=proxypassword;
 
 %if %superq(user)=? %then %do;
-   %PUT &MSGTYPE:  *&SYSMACRONAME Documentation *******************************;
+   %PUT &MSGTYPE: &SYSMACRONAME macro help:;
 %syntax: %put;
    %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&SYSMACRONAME(&parm1,&parm2<,&parm3,&parm4,&parm5=,&parm6=,&parm7=,&parm8=>);
    %PUT %str( );

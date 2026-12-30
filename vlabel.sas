@@ -1,8 +1,13 @@
+/***************************************************************************
+  vlabel.sas
+  Purpose: Return a variable label, or the variable name if unlabeled.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %vlabel(?)
+ ***************************************************************************/
 %macro vlabel(dsn,var);
-  /***************************************************************************
-   Created by Mark Jordan: http://go.sas.com/jedi or Twitter @SASJedi
-   This macro program (vlabel.sas) should be placed in your AUTOCALL path.
-  ***************************************************************************/
 %let MSGTYPE=NOTE;
 %if %superq(dsn)=? %then %goto Syntax;
 %if %SUPERQ(dsn)= %then %do;
@@ -14,7 +19,7 @@
 %end;
 %goto AfterHelp;
 %syntax:
-   %PUT &MSGTYPE:  *&SYSMACRONAME Documentation ***************************************;
+   %PUT &MSGTYPE: &SYSMACRONAME macro help:;
    %PUT &MSGTYPE-  This macro returns the text of the label associated with ;
    %PUT &MSGTYPE-  a variable or, if there is no label, the variable name;
    %put;

@@ -1,10 +1,19 @@
-﻿%macro getProducts(dsn);
+/***************************************************************************
+  getproducts.sas
+  Purpose: Create a data set of licensed SAS product information.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %getProducts(?)
+ ***************************************************************************/
+%macro getProducts(dsn);
 %local MsgType;
 %let MsgType=NOTE;
 %if %superq(dsn)=?  %then 
    %do;
       %PUT &MsgType-;
-      %PUT &MsgType:  *&SYSMACRONAME Documentation *******************************;
+      %PUT &MsgType: &SYSMACRONAME macro help:;
       %PUT &MsgType-;
 %syntax:
       %PUT &MsgType-  Produces a dataset containing licensed SAS product information.;

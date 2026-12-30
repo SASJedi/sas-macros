@@ -1,8 +1,17 @@
+/***************************************************************************
+  fixname.sas
+  Purpose: Create a valid SAS name from an input text string.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %fixname(?)
+ ***************************************************************************/
 %macro fixname(badname);
 %local MsgType;
 %let MsgType=NOTE;
 %if %superq(badname)=? %then %do;
-   %PUT &MsgType: *&SYSMACRONAME Documentation *******************************;
+   %PUT &MsgType: &SYSMACRONAME macro help:;
 %Syntax:
    %PUT &MsgType-;
    %put &MsgType- Purpose: Create a valid SAS name from an input text string;

@@ -1,3 +1,12 @@
+/***************************************************************************
+  qcompress.sas
+  Purpose: Return a macro-quoted character string with specified characters removed.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %qcompress(?)
+ ***************************************************************************/
 %macro qcompress(source,chars,mod);
 %local MsgType;
 %let MsgType=NOTE;
@@ -13,7 +22,7 @@
 %goto AfterHelp;
 %Syntax:
    %put;
-   %put &MsgType: &SYSMACRONAME documentation:;
+   %put &MsgType: &SYSMACRONAME macro help:;
    %put &MsgType- Purpose: Returns a character string with specified ;
    %put &MsgType-          characters removed from the original string.;
    %put &MsgType-          The resulting text is macro quoted.;

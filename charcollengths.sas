@@ -1,3 +1,12 @@
+/***************************************************************************
+  charcollengths.sas
+  Purpose: Shorten all character columns in a table to fit the largest actual values.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: charcollength.sas
+  Help: %charColLengths(?)
+ ***************************************************************************/
 %macro charColLengths(dsn);
    %local lib i msgtype;
    %let msgtype=NOTE;
@@ -8,7 +17,7 @@
       %put;
    %syntax:
       %put;
-      %put &msgtype: &SYSMACRONAME macro help document:;
+      %put &msgtype: &SYSMACRONAME macro help:;
       %put &msgtype- Purpose: Shortens the lengths of all character columns;
       %put &msgtype-          in a table to fit largest actual value.;
       %put &msgtype- Syntax: %nrstr(%%)&SYSMACRONAME(dsn);

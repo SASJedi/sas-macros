@@ -1,22 +1,13 @@
+/***************************************************************************
+  varlistpattern.sas
+  Purpose: Return variable names from a data set that match a pattern.
+  Created by Bruno Mueller; self-documentation by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %varListPattern(?)
+ ***************************************************************************/
 %macro varListPattern(dsn, pattern, varType,runType);
-/********************************************************************
-By Bruno Mueller - 2017-08
-Self-documentation and mode selection by Mark Jordan
-Get a list of variable names from a data set,
-that match a certain pattern.
-
-Placeholder for pattern
-"*", 0 - n characters
-"?", 1 character
-All other letters and numbers are used accordingly
-
-Program uses these DATA Step functions:
-OPEN, CLOSE, ATTRN, VARNAME, VARTYPE, PRXMATCH, GETOPTION
-
-Benefits:
-Can be used on any SAS data set
-No SAS code is generated - can be used in-line
-**********************************************************************/
 %local dsid prxPattern prxMatch rc nVars varname i _varType varlist ls;
 
 %let MSGTYPE=NOTE;
@@ -29,7 +20,7 @@ No SAS code is generated - can be used in-line
 %end;
 %goto AfterHelp;
 %syntax:
-   %PUT &MSGTYPE:  *&SYSMACRONAME Documentation *******************************;
+   %PUT &MSGTYPE: &SYSMACRONAME macro help:;
    %put;
    %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&SYSMACRONAME%NRSTR(%(dsn,pattern,varType,runType%));
    %PUT &MSGTYPE-     DSN:     Data set name (Required);

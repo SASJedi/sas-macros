@@ -1,10 +1,19 @@
-﻿%macro spdeFileSize(libref,dsn);
+/***************************************************************************
+  spdefilesize.sas
+  Purpose: Report SPDE data set sub-file sizes and their total.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: exist.sas, findfiles.sas
+  Help: %spdeFileSize(?)
+ ***************************************************************************/
+%macro spdeFileSize(libref,dsn);
 %local MsgType;
 %let MsgType=NOTE;
 %if %superq(libref)=? %then %do;
 %Syntax:
    %put &MsgType- ;
-   %put &MsgType: &SYSMACRONAME documentation:;
+   %put &MsgType: &SYSMACRONAME macro help:;
    %put &MsgType- ;
    %put &MsgType- Purpose: For an SPDE library dataset, find the filesize for each;
    %put &MsgType-          individual sub-file, and the sum of the individual sizes.;

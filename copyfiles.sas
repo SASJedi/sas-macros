@@ -1,4 +1,13 @@
-﻿%macro copyfiles(srcdir, tgtdir, subdirs)/minoperator;
+/***************************************************************************
+  copyfiles.sas
+  Purpose: Copy files from one directory to another.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: copyfile.sas
+  Help: %copyfiles(?)
+ ***************************************************************************/
+%macro copyfiles(srcdir, tgtdir, subdirs)/minoperator;
 	%local nmem numfiles numdir thisext fileref msgtype;
 	%let msgtype=NOTE;
 
@@ -8,7 +17,7 @@
 %syntax:
 			%let msgtype=NOTE;
 			%put %nrstr();
-			%put &msgtype: * &SYSMACRONAME HELP *************************************;
+			%put &msgtype: &SYSMACRONAME macro help:;
 			%put %nrstr();
 			%put &msgtype- Purpose: Copies files from one directory to another.;
 			%put &msgtype- Syntax: %nrstr(%%)&SYSMACRONAME(srcdir,tgtdir<,subdirs>);

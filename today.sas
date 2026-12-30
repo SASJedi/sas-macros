@@ -1,13 +1,18 @@
+/***************************************************************************
+  today.sas
+  Purpose: Return today's date in a requested format.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %today(?)
+ ***************************************************************************/
 %macro today(fmt);
-  /***************************************************************************
-   Created by Mark Jordan - http://go.sas.com/jedi
-   Save the macro source code file (today.sas) in the AUTOCALL path. 
-  ***************************************************************************/
    /* If the user requests help, supply documentation in the SAS log */
    %if %superq(fmt)=? %then
 	%do;
          %let MsgType=NOTE;
-         %PUT &MSGTYPE:  &SYSMACRONAME MACRO &MSGTYPE ********************************;
+         %PUT &MSGTYPE: &SYSMACRONAME macro help:;
    %Syntax:
          %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&sysmacroname%str(%(<fmt>%));
          %PUT &MSGTYPE-     fmt= (Optional) format for the date value. Default is date9.;
@@ -26,7 +31,7 @@
    /* Validate that FMT is a valid SAS name */
    %if %qsysfunc(notname(%qsysfunc(compress(%superq(fmt),'.')))) %then %do;
       %let MsgType=ERROR;
-      %PUT &MSGTYPE:  &SYSMACRONAME MACRO &MSGTYPE ********************************;
+      %PUT &MSGTYPE: &SYSMACRONAME macro error:;
       %PUT &MSGTYPE-  %superq(fmt) is not valid as a SAS numeric format name.;
       %goto Syntax;
    %end;

@@ -1,20 +1,24 @@
+/***************************************************************************
+  unpackzip.sas
+  Purpose: Unpack a ZIP file into a target path.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %unpackZIP(?)
+ ***************************************************************************/
 %macro unpackZIP(
     mainPath     /* Top-level path to start unzipping */
    ,zipFileName  /* ZIP File name */  
    ,zipSubFolder /* Subfolder where ZIP is found, if applicable */
                 );
-
-  /***************************************************************************
-   Created by Mark Jordan: http://go.sas.com/jedi or Twitter @SASJedi
-   This macro program can be placed in your AUTOCALL path. 
-  ***************************************************************************/
 %local MSGTYPE rc fid fileref fnum memname big_zip big_zip_found data_zip data_zip_found zipPath;
 %global unpackZIP_RC;
 %let unpackZIP_RC=0;
 %let MSGTYPE=NOTE;
 
 %if %superq(mainPath)=? %then %do;
-   %PUT &MSGTYPE:  *&SYSMACRONAME Documentation *******************************;
+   %PUT &MSGTYPE: &SYSMACRONAME macro help:;
 %syntax: %put;
    %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&SYSMACRONAME(mainPath,zipFileName,zipSubFolder);
    %PUT &MSGTYPE-     mainPath     = Top-level directory where unzipped files are sent.;

@@ -1,3 +1,12 @@
+/***************************************************************************
+  dsnattr.sas
+  Purpose: Return a data set attribute.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: exist.sas
+  Help: %dsnattr(?)
+ ***************************************************************************/
 %macro dsnattr(dsn, attr)/minoperator mindelimiter=',';
   %local MsgType charattrs numattrs type;
   %let MsgType=NOTE;
@@ -7,7 +16,7 @@
 %if %superq(dsn)=? %then %do;
 %Syntax:
    %put;
-   %put &MsgType: &SYSMACRONAME documentation:;
+   %put &MsgType: &SYSMACRONAME macro help:;
    %put &MsgType- Purpose: Get a dataset attribute;
    %put &MsgType- Syntax: %nrstr(%%)&SYSMACRONAME(dsn,attr);
    %put &MsgType- dsn:     dataset of interest;

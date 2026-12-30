@@ -1,11 +1,16 @@
+/***************************************************************************
+  translate.sas
+  Purpose: Translate characters in text, wrapping the SAS TRANSLATE function.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %translate(?)
+ ***************************************************************************/
 %macro translate(text,to,from);
-  /***************************************************************************
-   Created by Mark Jordan - http://go.sas.com/jedi
-   Save the macro source code file (translate.sas) in the AUTOCALL path. 
-  ***************************************************************************/
    %let MsgType=NOTE;
    %if %superq(text)=? %then %do;
-         %PUT &MSGTYPE:  &SYSMACRONAME MACRO &MSGTYPE ********************************;
+         %PUT &MSGTYPE: &SYSMACRONAME macro help:;
    %Syntax:
          %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&sysmacroname%str(%(text,to,from%));
          %PUT &MSGTYPE-     text=Text to be processed; 

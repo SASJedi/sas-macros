@@ -1,9 +1,13 @@
+/***************************************************************************
+  removemetadata.sas
+  Purpose: Remove formats, informats, and/or labels from a data set.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %removeMetadata(?)
+ ***************************************************************************/
 %macro removeMetadata(dsn,attribs);
-   /***************************************************************************
-     Created by Mark Jordan: http://go.sas.com/jedi or Twitter @SASJedi
-     This macro program (remove_metadata.sas) should be placed in your 
-     AUTOCALL path
-   ***************************************************************************/
    %let MSGTYPE=NOTE;
    %if %superq(dsn)=? %then %goto Syntax;
    %if %SUPERQ(dsn)= %then
@@ -15,7 +19,7 @@
 
    %syntax:
          %PUT;
-         %PUT &MSGTYPE:  *&SYSMACRONAME Documentation *******************************;
+         %PUT &MSGTYPE: &SYSMACRONAME macro help:;
          %put;
          %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&SYSMACRONAME(dsn<,attribs>);
          %PUT &MSGTYPE-        DSN=data set to be modified;

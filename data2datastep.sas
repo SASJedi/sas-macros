@@ -1,10 +1,19 @@
-﻿%macro data2datastep(dsn,lib,outlib,file,obs,fmt,lbl);
+/***************************************************************************
+  data2datastep.sas
+  Purpose: Write a SAS DATA step that re-creates a data set.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %data2datastep(?)
+ ***************************************************************************/
+%macro data2datastep(dsn,lib,outlib,file,obs,fmt,lbl);
 	%local varlist fmtlist inputlist msgtype;
 	%let msgtype=NOTE;
 
 	%if %superq(dsn)=? %then
 		%do;
-			%put &msgtype: * &SYSMACRONAME help ************************************;
+			%put &msgtype: &SYSMACRONAME macro help:;
 			%goto Syntax;
 		%end;
 

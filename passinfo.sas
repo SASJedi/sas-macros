@@ -1,7 +1,12 @@
-  /******************************************************************
-   The %PASSINFO macro prints session information to the SAS log
-   for performance analysis.  Downloaded from http://support.sas.com
-  *******************************************************************/
+/***************************************************************************
+  passinfo.sas
+  Purpose: Print session information to the SAS log for performance analysis.
+  Created by SAS support sample, adapted in this library
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %passinfo(?)
+ ***************************************************************************/
 %macro passinfo(help);
   %if %superq(help)=? %then %do;
      %put;

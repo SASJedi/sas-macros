@@ -1,3 +1,12 @@
+/***************************************************************************
+  varnumlist.sas
+  Purpose: Return variable names selected by column number.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %VarNumList(?)
+ ***************************************************************************/
 %macro VarNumList(dsn,cols);
 %LOCAL DSID RC MSGTYPE VARNUM I ThisName NameList;
 %LET MSGTYPE=NOTE;
@@ -38,6 +47,8 @@
 
 %Syntax:
    %PUT;
+   %PUT &MSGTYPE: &SYSMACRONAME macro help:;
+   %PUT &MSGTYPE- Purpose: Return variable names selected by column number.;
    %PUT &MSGTYPE- Syntax: %NRSTR(%%)&SYSMACRONAME(DSN,cols);
    %PUT &MSGTYPE- DSN  - fully-qualified data set name (LIBREF.DATASET);
    %PUT &MSGTYPE- cols - a list of column numbers separated by spaces.;

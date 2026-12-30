@@ -1,6 +1,12 @@
-  /*  Create series of macro variables that contain */
-  /*  the names of all data sets in a given library */
-
+/***************************************************************************
+  dsnlist.sas
+  Purpose: Create global macro variables DSN1-DSNn and N for data sets in a library.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %dsnlist(?)
+ ***************************************************************************/
 %macro dsnlist(lib);
    %local MSGTYPE;
    %let MSGTYPE=NOTE;

@@ -1,14 +1,20 @@
-﻿%macro pathname(ref,mod);
-/********************************************************************
- PATHNAME macro - by Mark Jordan 
-********************************************************************/
+/***************************************************************************
+  pathname.sas
+  Purpose: Return the system path for a LIBREF or FILEREF.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %pathname(?)
+ ***************************************************************************/
+%macro pathname(ref,mod);
 %local MSGTYPE path engine;
 %let MSGTYPE=NOTE;
 
 %if %superq(ref)=? %then %do;
 %Syntax:
    %put;
-   %put &MSGTYPE: &SYSMACRONAME macro help document:;
+   %put &MSGTYPE: &SYSMACRONAME macro help:;
    %put &MSGTYPE- Purpose: Returns system path info for a LIBREF or FILEREF;
    %put &MSGTYPE- Syntax: %nrstr(%%)&SYSMACRONAME(ref<,mod>);
    %put &MSGTYPE-    ref: Required - a valid LIBREF or FILEREF.;

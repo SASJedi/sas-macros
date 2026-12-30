@@ -1,9 +1,13 @@
-%macro renameFile(dir,oldname, newname);
-  /***************************************************************************
-   Created by Mark Jordan - http://go.sas.com/jedi
-   The macro program (renamefile.sas) should be placed in your AUTOCALL path.
-   Also requires macro program translate.sas in autocall path.
+/***************************************************************************
+  renamefile.sas
+  Purpose: Rename a file in a directory.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %renameFile(?)
  ***************************************************************************/
+%macro renameFile(dir,oldname, newname);
  %local command rc slash;
    %let MSGTYPE=NOTE;
    %if %superq(dir)=? %then %goto syntax;
@@ -16,7 +20,7 @@
 
    %syntax:
          %PUT;
-         %PUT &MSGTYPE: *&SYSMACRONAME Documentation *******************************;
+         %PUT &MSGTYPE: &SYSMACRONAME macro help:;
          %PUT &MSGTYPE-;
          %PUT &MSGTYPE-  Renames a file in a directory.;
          %PUT &MSGTYPE-;
