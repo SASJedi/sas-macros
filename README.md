@@ -66,3 +66,5 @@ Some macros now use a Doxygen `/** @file ... **/` header. To check those headers
 ```
 
 Files that still use the old header style are reported as `NOTE: NOT CONVERTED`.
+
+To check that `%FixSASProgramFiles` replaces text literally, including `$1` in the replacement, run `tests/fixsasprogramfiles_literal.sas` with this library on SASAUTOS.

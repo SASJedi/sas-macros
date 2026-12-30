@@ -72,14 +72,25 @@ quit;
 filename readme "&&readme&i" &inencoding;
 filename writeme "&&writeme&i" &outencoding;
 data _null_;
-   infile readme lrecl=32767 truncover;
-   file   writeme lrecl=32767;
    length _find _fix _pattern $32767;
    retain _rx;
    if _n_=1 then do;
-      /* escape regex metacharacters (and the ~ delimiter) so values are literal */
-      _find=prxchange('s/([\\^$.|?*+()\[\]{}~\/])/\\$1/', -1, trim(symget('findme')));
-      _fix =prxchange('s/([\\$~])/\\$1/', -1, trim(symget('fixme')));
+      /* Escape regex metacharacters, @, and the ~ delimiter so values stay literal.
+         SAS PRX treats $name and @name as variable or array references, so $ and @
+         are written as \$ and \@. In the replacement, \$ and \@ produce a literal
+         $ or @; an unescaped $1 would insert capture buffer 1. */
+      _error_=0;
+      _find=prxchange('s/([\\\^\$\.\|\?\*\+\(\)\[\]\{\}\~\/\@])/\\$1/', -1, trim(symget('findme')));
+      if _error_ or (trim(symget('findme')) ne '' and _find='') then do;
+         putlog 'ERROR: (FixSASProgramFiles) Could not escape findme for a literal match.';
+         stop;
+      end;
+      _error_=0;
+      _fix=prxchange('s/([\\\$\~\@])/\\$1/', -1, trim(symget('fixme')));
+      if _error_ or (trim(symget('fixme')) ne '' and _fix='') then do;
+         putlog 'ERROR: (FixSASProgramFiles) Could not escape fixme for a literal replacement.';
+         stop;
+      end;
       if lengthn(_find) + lengthn(_fix) + 5 > 32767 then do;
          putlog 'ERROR: (FixSASProgramFiles) findme/fixme are too long after regex escaping.';
          stop;
@@ -91,6 +102,8 @@ data _null_;
          stop;
       end;
    end;
+   infile readme lrecl=32767 truncover;
+   file   writeme lrecl=32767;
    input;
    _infile_=prxchange(_rx, -1, _infile_);
    put _infile_;

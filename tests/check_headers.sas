@@ -138,11 +138,11 @@
 
          reason='';
          fileval='';
-         if prxmatch('/@file\s+(\S+)/i', header) then
-            fileval=prxposn(prxparse('/@file\s+(\S+)/i'),1,header);
+         if prxmatch('/\@file\s+(\S+)/i', header) then
+            fileval=prxposn(prxparse('/\@file\s+(\S+)/i'),1,header);
          if fileval ne "&file" then
             reason=catx('; ',reason,'@file does not match the filename');
-         if not prxmatch('/@brief\b/i', header) then
+         if not prxmatch('/\@brief\b/i', header) then
             reason=catx('; ',reason,'missing @brief');
 
          /* signature parameters */
