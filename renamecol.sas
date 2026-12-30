@@ -10,7 +10,7 @@
       %put &msgtype- Purpose: Renames a column or columns in a dataset.;
       %put &msgtype-;
       %put &msgtype- Syntax: %nrstr(%%)&SYSMACRONAME(dsn<,rename,label,format>);
-      %put &msgtype- dsn:    Name of the dataset to modified. (required);
+      %put &msgtype- dsn:    Name of the dataset to be modified. (required);
       %put &msgtype- You must specify at least one of these optional parameters:;
       %put &msgtype-    rename: Renaming specifications: oldname|newname;
       %put &msgtype-    label:  Label specifications: columnname|label;

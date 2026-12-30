@@ -36,7 +36,7 @@
 			%put %str( );
 			%put NOTE- Examples:;
 			%put NOTE- Create a DATA step program in my home folder named make_class.sas;
-			%put NOTE- that recreates the CLASS dataset from the SASHELP library (SASHLEP.CLASS);
+			%put NOTE- that recreates the CLASS dataset from the SASHELP library (SASHELP.CLASS);
 			%put NOTE- WORK library (WORK.CLASS), containing only 5 observations:;
 			%put %str( );
 			%put NOTE- %nrstr(%%)Data2DataStep(class,sashelp,work,~/make_class.sas,5);

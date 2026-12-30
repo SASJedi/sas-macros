@@ -14,8 +14,8 @@
 %if %superq(dsn)=? 
    %then %do;
    %PUT &MSGTYPE:  *&SYSMACRONAME Documentation ***************************************;
-   %PUT &MSGTYPE-  This macro returns the text of the lable associates with ;
-   %PUT &MSGTYPE-  a variable or, if there is no lable, the variable name;
+   %PUT &MSGTYPE-  This macro returns the text of the label associated with ;
+   %PUT &MSGTYPE-  a variable or, if there is no label, the variable name;
 %syntax: %put;
    %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&sysmacroname%nrstr(%(dsn,var%));
    %PUT &MSGTYPE-     dsn=data set name;

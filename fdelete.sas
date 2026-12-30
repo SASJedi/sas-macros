@@ -9,7 +9,7 @@
    %put &MsgType- Syntax: %nrstr(%%)&SYSMACRONAME(fname);
    %put &MsgType-    fname:  Fully-qualified file name.;
    %put ;
-   %put &MsgType- Example: %nrstr(%%)&SYSMACRONAME(/home/student/myfile.txt);;
+   %put &MsgType- Example: %nrstr(%%)&SYSMACRONAME(/home/student/myfile.txt);
    %put ;
    %put &MsgType- Use ? to print documentation to the SAS log.;
    %put;

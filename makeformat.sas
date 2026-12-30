@@ -10,7 +10,7 @@
 %Syntax:
 			%put;
 			%put &MsgType: &SYSMACRONAME documentation:;
-			%put &MsgType- Purpose: Created a SAS format from a SAS dataset. ;
+			%put &MsgType- Purpose: Create a SAS format from a SAS dataset. ;
 			%put &MsgType- %nrstr(This macro utility generates SAS code, so cannot be used in-line with other code.);
 			%put &MsgType-;
 			%put &MsgType- Syntax: %nrstr(%%)&SYSMACRONAME(formatName,fromDataSet,start<,end>,label<,report>);

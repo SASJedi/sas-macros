@@ -16,7 +16,7 @@
          %PUT;
          %PUT &MSGTYPE:  *&SYSMACRONAME Documentation *******************************;
          %put;
-         %PUT &MSGTYPE-  SYNTAX: %NRSTR(%remove_metadata%(dsn,attribs%));
+         %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&SYSMACRONAME(dsn<,attribs>);
          %PUT &MSGTYPE-        DSN=data set to be modified;
          %PUT &MSGTYPE-    attribs=(optional) attributes to be modified, default is FIL;
          %PUT &MSGTYPE-            F=formats;
@@ -25,13 +25,13 @@
          %PUT;
          %PUT &MSGTYPE-  Example:;
          %PUT &MSGTYPE-  Remove all formats, informats and labels;
-         %PUT &MSGTYPE-  %NRSTR(%remove_metadata%(work.cars%));
+         %PUT &MSGTYPE-  %NRSTR(%%)&SYSMACRONAME(work.cars);
          %PUT;
          %PUT &MSGTYPE-  Remove informats and labels only;
-         %PUT &MSGTYPE-  %NRSTR(%remove_metadata%(work.cars,LI%));
+         %PUT &MSGTYPE-  %NRSTR(%%)&SYSMACRONAME(work.cars,LI);
          %PUT;
          %PUT &MSGTYPE-  Remove only labels;
-         %PUT &MSGTYPE-  %NRSTR(%remove_metadata%(work.cars,L%));
+         %PUT &MSGTYPE-  %NRSTR(%%)&SYSMACRONAME(work.cars,L);
          %PUT;
          %PUT;
          %PUT &MSGTYPE-  *************************************************************;

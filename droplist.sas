@@ -23,7 +23,7 @@
          %PUT &MSGTYPE- This macro returns a delimited list containing the names of all;
          %PUT &MSGTYPE- variables in a data with all values missing.;
          %PUT;
-         %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&sysmacroname(DSN<,delim=>);
+         %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&sysmacroname(dsn,listvar<,delim>);
          %PUT &MSGTYPE-         DSN = Data Set Name;
          %PUT &MSGTYPE-     listvar = Name of global macro variable to hold the list.;
          %PUT &MSGTYPE-       delim = (Optional) List delimiter. S for SPACE (default) C for comma.;

@@ -7,10 +7,10 @@
    %put &MsgType: &SYSMACRONAME documentation:;
    %put &MsgType- Purpose: Move a file from one directory to another;
    %put &MsgType- Syntax: %nrstr(%%)&SYSMACRONAME(fileName, sourcePath,targetPath<,newFileName>);
-   %put &MsgType- fileName:    Name of the file to be copied;
+   %put &MsgType- fileName:    Name of the file to be moved;
    %put &MsgType- sourcePath:  path where the source file is located;
    %put &MsgType- targetPath:  path to which the file will be moved;
-   %put &MsgType- newFileName: OPTIONAL: New name for the copied file;
+   %put &MsgType- newFileName: OPTIONAL: New name for the moved file;
    %put ;
    %put &MsgType- Examples:;
    %put &MsgType- %nrstr(%%)&SYSMACRONAME(abc.txt,c:\temp\source,c:\temp\target);

@@ -16,7 +16,7 @@
    %PUT &MSGTYPE-     ProgramFile2=Fully qualified filename of second program;
    %PUT &MSGTYPE-     TimesToRun=number of times to run program (integers only);
    %PUT &MSGTYPE-         Default: 5;
-   %PUT &MSGTYPE-     Detals=Include detailed data report (Y or N);
+   %PUT &MSGTYPE-     Details=Include detailed data report (Y or N);
    %PUT &MSGTYPE-         Default: N;
    %PUT ;
    %PUT &MSGTYPE-  Example:;

@@ -10,17 +10,17 @@
    %if %superq(dsn)=? %then
       %do;
          %PUT &MSGTYPE:  *BenchmarkReport MACRO Documentation *******************************;
-         %PUT &MSGTYPE-  %NRSTR(SYNTAX: %%BenchmarkReport%(dsn,FileName1,FileNam2,TimesToRun%));
+         %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&SYSMACRONAME(dsn,FileName1,FileName2,TimesToRun<,Details>);
          %PUT &MSGTYPE-     DSN=Name of the data set produced by the benchmarkparse macro;
-         %PUT &MSGTYPE-         Default: work.;
+         %PUT &MSGTYPE-         Default: work.logparse_data;
          %PUT &MSGTYPE-         Example: work.MyData;
          %PUT &MSGTYPE-     FileName1=First program file name;
          %PUT &MSGTYPE-         Example: MyProgram1;
          %PUT &MSGTYPE-     FileName2=Second program file name;
          %PUT &MSGTYPE-         Example: MyProgram2;
-         %PUT &MSGTYPE-     TimesRun=Number of times the original program was run (integers only);
+         %PUT &MSGTYPE-     TimesToRun=Number of times the original program was run (integers only);
          %PUT &MSGTYPE-         Default: 5;
-         %PUT &MSGTYPE-     Detals=Include detailed data report (Y or N);
+         %PUT &MSGTYPE-     Details=Include detailed data report (Y or N);
          %PUT &MSGTYPE-         Default: N;
          %PUT;
          %PUT &MSGTYPE-  Example:;

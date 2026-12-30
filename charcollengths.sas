@@ -11,7 +11,7 @@
       %put &msgtype- Purpose: Shortens the lengths of all character columns;
       %put &msgtype-          in a table to fit largest actual value.;
       %put &msgtype- Syntax: %nrstr(%%)&SYSMACRONAME(dsn);
-      %put &msgtype- dsn:    Name of the dataset to modified.;
+      %put &msgtype- dsn:    Name of the dataset to be modified.;
       %put;
       %put NOTE: &SYSMACRONAME cannot be used in-line - it generates code.;
       %put NOTE- Requires the %nrstr(%%)charcollength macro to work.;

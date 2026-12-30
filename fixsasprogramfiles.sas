@@ -22,7 +22,7 @@
       %PUT &TYPE-  finds existing text you specify (findme) and replaces it ;
       %PUT &TYPE-  with alternate text you specify (fixme).;
       %PUT &TYPE-;
-      %PUT &TYPE-  SYNTAX: %NRSTR(%%FindFiles%(dir,findme,fixme,<inencoding>%));
+      %PUT &TYPE-  SYNTAX: %NRSTR(%%)&SYSMACRONAME(dir,findme,fixme<,inencoding,outencoding>);
       %PUT &TYPE-    dir        =fully qualified starting directory dir;
       %PUT &TYPE-    findme     =the text string you wish to find in SAS program files;
       %PUT &TYPE-    fixme      =the text to insert in place of the existing text.;
@@ -30,7 +30,7 @@
       %PUT &TYPE-    outencoding=(optional) encoding of the output file.;
       %PUT ;
       %PUT &TYPE-  Example: ;
-      %PUT &TYPE-  %NRSTR(%%FindFiles%(c:\temp,bad text,good text,WLATIN1,UTF-8));
+      %PUT &TYPE-  %NRSTR(%%)&SYSMACRONAME(c:\temp,bad text,good text,WLATIN1,UTF-8);
       %PUT ;
       %PUT &TYPE-  *************************************************************;
       %PUT ;

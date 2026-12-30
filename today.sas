@@ -11,8 +11,8 @@
          %let MsgType=NOTE;
          %PUT &MSGTYPE:  &SYSMACRONAME MACRO &MSGTYPE ********************************;
    %Syntax:
-         %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&sysmacroname%str(%(<format>%));
-         %PUT &MSGTYPE-     format= (Optional) format for the date value. Default is date9.;
+         %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&sysmacroname%str(%(<fmt>%));
+         %PUT &MSGTYPE-     fmt= (Optional) format for the date value. Default is date9.;
          %PUT &MSGTYPE-     ? produces this syntax help in the SAS log;
          %PUT ;
          %PUT &MSGTYPE-  Example: ;
