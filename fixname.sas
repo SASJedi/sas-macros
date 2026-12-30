@@ -17,7 +17,7 @@
    %put &MsgType- Syntax: %nrstr(%%)&SYSMACRONAME(badname);
    %put &MsgType- badname: Text to be processed;
    %put ;
-   %put &MsgType- Example: %nrstr(%%)&SYSMACRONAME(1 bad table name!);;
+   %put &MsgType- Example: %nrstr(%%)&SYSMACRONAME(1 bad table name!);
    %put ;
    %put &MsgType- Use ? to print documentation to the SAS log.;
    %put;

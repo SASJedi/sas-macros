@@ -7,11 +7,8 @@
  https://raw.githubusercontent.com/SASJedi/jedi-sas-tricks/master/deletemacvars.sas
 ********************************************************************/
 %local UserMacroVariables ls;
-%let Prefix=%qupcase(%superq(Prefix));
 %let MsgType=NOTE;
-%let ls=%qsysfunc(getoption(ls));
-options ls=100;
-%if %SUPERQ(Prefix)=? %then %do;
+%if %superq(Prefix)=? %then %do;
 %Syntax:
    %put &MsgType: *&SYSMACRONAME Documentation: ***************************************;
    %put;
@@ -29,6 +26,9 @@ options ls=100;
    %put;
    %return;
 %end; 
+%let Prefix=%qupcase(%superq(Prefix));
+%let ls=%qsysfunc(getoption(ls));
+options ls=100;
 %if %superq(Keep) ne %then %let Keep=%str( NOT );
 proc sql noprint;
    select name 

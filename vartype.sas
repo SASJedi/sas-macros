@@ -13,11 +13,10 @@
 	   %put &MsgType- dsn:    Name of the dataset;
 	   %put &MsgType- var:    Name of the variable;
 	   %put ;
-	   %put &MsgType- Example: %nrstr(%%)&SYSMACRONAME(sashelp.cars,MSRP);;
+	   %put &MsgType- Example: %nrstr(%%)&SYSMACRONAME(sashelp.cars,MSRP);
 	   %put ;
 	   %put &MsgType- Use ? to print documentation to the SAS log.;
 	   %put;
-	   %if %superq(dsn) ne and %superq(var) ne %then goto exit;
 	   %return;
 	%end; 
 	

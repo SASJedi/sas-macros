@@ -9,7 +9,7 @@
    %put &MsgType- Syntax: %nrstr(%%)&SYSMACRONAME(help);
    %put &MsgType- help:  Any value here prints syntax to the log;
    %put &MsgType- ;
-   %put &MsgType- Example: %nrstr(%%)&SYSMACRONAME();;
+   %put &MsgType- Example: %nrstr(%%)&SYSMACRONAME();
    %put &MsgType- ;
    %return;
 %end; 

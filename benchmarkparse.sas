@@ -23,9 +23,9 @@
          %put &MSGTYPE-  ***********************************************************************;
          %put ;
          %put NOTE:  Designed to be called by the %nrstr(%%)benchmark macro. Not intended for stand-alone use.;
-         %put NOTE-  Use %nrstr(%%)&SYSMACRONAME%nrstr(%(?%) or %%)&SYSMACRONAME%nrstr(%(!HELP%)) for help.;
+         %put NOTE-  Use %nrstr(%%)&SYSMACRONAME%nrstr(%(?%)) for help.;
          %put ;
-         %GoTo exit;
+         %return;
       %end;
    %if %superq(program)=  %then
       %do;

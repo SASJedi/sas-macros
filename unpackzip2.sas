@@ -72,7 +72,6 @@
    %PUT &MSGTYPE-  Unzip path not specified. Writing unzipped filed to;
    %PUT &MSGTYPE-  %SUPERQ(unzipPath).;
    %PUT ;
-   %goto Syntax;
 %end;
 
 %let fileref=unzipTO;  
