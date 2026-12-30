@@ -1,12 +1,26 @@
-/***************************************************************************
-  data2datastep.sas
-  Purpose: Write a SAS DATA step that re-creates a data set.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %data2datastep(?)
- ***************************************************************************/
+/**
+  @file data2datastep.sas
+  @brief Writes a SAS DATA step that re-creates a data set.
+  @details Generates code, so it cannot be used in-line. Character formats
+  are ignored. If USERDIR exists, a bare file name is written there.
+
+      %data2datastep(class,sashelp,work,~/make_class.sas,5)
+
+  @param [in] dsn Name of the data set to convert. Required.
+  @param [in] lib LIBREF of the original data set. Optional. Default: WORK,
+  or the libref in a two-level dsn.
+  @param [in] outlib LIBREF for the output data set. Optional. Default: WORK.
+  @param [in] file Fully qualified filename for the DATA step code. Optional.
+  Default: create_&outlib._&dsn._data.sas.
+  @param [in] obs Maximum observations to include. Optional. Default: MAX.
+  @param [in] fmt Copy numeric variable formats. YES or NO. Optional. Default: YES.
+  @param [in] lbl Copy column labels. YES or NO. Optional. Default: YES.
+
+  @note Call %data2datastep(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro data2datastep(dsn,lib,outlib,file,obs,fmt,lbl);
 	%local varlist fmtlist inputlist msgtype;
 	%let msgtype=NOTE;

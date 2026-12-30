@@ -1,12 +1,24 @@
-/***************************************************************************
-  renamecol.sas
-  Purpose: Rename, relabel, or reformat columns in a data set.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %renameCol(?)
- ***************************************************************************/
+/**
+  @file renamecol.sas
+  @brief Renames, relabels, or reformats columns in a data set.
+  @details Generates SAS code, so it cannot be used in-line. At least one of
+  rename, label, or format is required. After a rename, use the new name in
+  the label and format specifications.
+
+      %renameCol(work.class,age|StudentAge Sex|Gender)
+      %renameCol(work.class,,Sex|Gender Age|AgeOfStudent)
+      %renameCol(work.class,,,height weight z5.1)
+
+  @param [in] dsn Data set to modify. Required.
+  @param [in] rename Rename specifications as oldname|newname. Optional.
+  @param [in] label Label specifications as columnname|label. Optional.
+  @param [in] format Format specifications as column names and a format. Optional.
+
+  @note Call %renameCol(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro renameCol(dsn,rename,label,format);
    %local lib i msgtype;
    %let msgtype=NOTE;

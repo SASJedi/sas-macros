@@ -1,12 +1,25 @@
-/***************************************************************************
-  varlistpattern.sas
-  Purpose: Return variable names from a data set that match a pattern.
-  Created by Bruno Mueller; self-documentation by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %varListPattern(?)
- ***************************************************************************/
+/**
+  @file varlistpattern.sas
+  @brief Returns variable names from a data set that match a pattern.
+  @details Pattern wildcards are * for zero or more characters and ? for
+  exactly one character. Production mode writes the list into the SAS code.
+  Debug mode writes the list to the log.
+
+      %varListPattern(sashelp.mon1001,*9,N,D)
+      %varListPattern(sashelp.class,?e?)
+
+  @param [in] dsn Data set name. Required.
+  @param [in] pattern Pattern for the variable names. Optional. Default: ?*.
+  @param [in] varType Variable types to include: A, C, or N. Optional. Default: A.
+  @param [in] runType P for production or D for debug. Optional. Default: P.
+
+  @return Space-delimited list of matching variable names.
+
+  @note Call %varListPattern(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro varListPattern(dsn, pattern, varType,runType);
 %local dsid prxPattern prxMatch rc nVars varname i _varType varlist ls;
 

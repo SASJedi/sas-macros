@@ -1,12 +1,24 @@
-/***************************************************************************
-  dsnattr.sas
-  Purpose: Return a data set attribute.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: exist.sas
-  Help: %dsnattr(?)
- ***************************************************************************/
+/**
+  @file dsnattr.sas
+  @brief Returns a data set attribute.
+  @details Uses %exist to confirm the data set, then ATTRC or ATTRN.
+
+      %put sashelp.cars has %dsnattr(sashelp.cars,nlobs) observations.;
+      %put sashelp.cars is encoded as %dsnattr(sashelp.cars,encoding).;
+
+  @param [in] dsn Data set of interest. Required.
+  @param [in] attr Attribute to return. Required.
+
+  @return The requested attribute value.
+
+  <h4> SAS Macros </h4>
+  @li exist.sas
+
+  @note Call %dsnattr(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro dsnattr(dsn, attr)/minoperator mindelimiter=',';
   %local MsgType charattrs numattrs type;
   %let MsgType=NOTE;

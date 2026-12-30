@@ -1,12 +1,26 @@
-/***************************************************************************
-  benchmarkparse.sas
-  Purpose: Extract performance statistics from a SAS log file.
-  Created by Mark Jordan; derived from %LOGPARSE downloaded from support.sas.com
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %benchmarkparse(?)
- ***************************************************************************/
+/**
+  @file benchmarkparse.sas
+  @brief Extracts performance statistics from a SAS log file.
+  @details Derived from %LOGPARSE. Designed to be called by %benchmark.
+  APPEND is a positional parameter even though the help syntax shows APPEND=.
+
+      %benchmarkparse(MyProgram,~/workshop/MyProgram.log)
+
+  @param [in] program Name of the program that produced the log, with no path
+  and no extension. Required.
+  @param [in] saslog Log file name. Include the path unless the log is on z/OS.
+  Required.
+  @param [in] outds Output data set name. Optional. Default: work.logparse_data.
+  @param [in] system Operating system, if the logs were written on a different
+  system from the one parsing them. Optional. Default: &sysscp.
+  @param [in] pdsloc PDS name. Required for z/OS only.
+  @param [in] append Append to the output data set. Optional. Default: NO.
+
+  @note Call %benchmarkparse(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro benchmarkparse(program, saslog, outds, system, pdsloc, append);
    %let MSGTYPE=NOTE;
    %if %superq(program)=? %then

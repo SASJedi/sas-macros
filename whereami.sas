@@ -1,12 +1,24 @@
-/***************************************************************************
-  whereami.sas
-  Purpose: Return the path of the currently executing SAS program.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: compress.sas, translate.sas
-  Help: %whereAmI(?)
- ***************************************************************************/
+/**
+  @file whereami.sas
+  @brief Returns the path of the currently executing SAS program.
+  @details Uses %compress and %translate. Backslashes in the path are
+  converted to forward slashes.
+
+      %put %whereAmI();
+
+  @param [in] help Optional. Pass ? to print help. Leave blank to return the path.
+
+  @return Directory path of the currently executing program.
+
+  <h4> SAS Macros </h4>
+  @li compress.sas
+  @li translate.sas
+
+  @note Call %whereAmI(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro whereAmI(help);
 %local curfile curdir;
 %let MsgType=NOTE;

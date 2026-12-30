@@ -1,12 +1,22 @@
-/***************************************************************************
-  splittable.sas
-  Purpose: Split a table into subsets based on values in a column.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %SplitTable(?)
- ***************************************************************************/
+/**
+  @file splittable.sas
+  @brief Splits a table into subsets based on values in a column.
+  @details Character split values must be valid SAS names. Numeric values
+  are prefixed with part of the column name.
+
+      %SplitTable(sashelp.iris,species)
+
+  @param [in] table Source table name. Required.
+  @param [in] column Column whose values define the subsets. Required.
+  @param [in] keep Keep the split column in the output. DROP or KEEP.
+  Optional. Default: DROP.
+  @param [in] outlib Output libref. Optional. Default: WORK.
+
+  @note Call %SplitTable(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro SplitTable(table,column,keep,outlib);
    %local msgtype libname memname type prefix maxval stop;
    /* Begin Self-documentation parameter validation code */

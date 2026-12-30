@@ -1,12 +1,22 @@
-/***************************************************************************
-  deletetree.sas
-  Purpose: Delete a directory, including all files and subdirectories.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: findfiles.sas, translate.sas, exist.sas, fileattribs.sas
-  Help: %deletetree(?)
- ***************************************************************************/
+/**
+  @file deletetree.sas
+  @brief Deletes a directory, including all files and subdirectories.
+  @details Uses %findfiles to list the tree and %exist to check the result
+  data set. %findfiles itself calls %fileattribs and %translate.
+
+      %deletetree(~/PG1V2)
+
+  @param [in] dir Full path to the directory to delete. Required.
+
+  <h4> SAS Macros </h4>
+  @li findfiles.sas
+  @li exist.sas
+
+  @note Call %deletetree(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro deletetree(dir);
 	%local msgtype;
 	%let msgtype=NOTE;

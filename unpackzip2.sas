@@ -1,12 +1,19 @@
-/***************************************************************************
-  unpackzip2.sas
-  Purpose: Unpack a ZIP file to a target path.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %unpackZIP2(?)
- ***************************************************************************/
+/**
+  @file unpackzip2.sas
+  @brief Unpacks a ZIP file to a target path.
+  @details zipFileName includes the path and the .zip extension.
+
+      %unpackZIP2(~/workshop/downloads/my.zip,~/workshop/unzipped)
+
+  @param [in] zipFileName Fully qualified ZIP file name, including path and .zip. Required.
+  @param [in] unzipPath Full path where unzipped files are written. Optional.
+  Default: current SAS directory.
+
+  @note Call %unpackZIP2(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro unpackZIP2(
     zipFileName  /* fully qualified ZIP File name */  
    ,unzipPath    /* Path to send unipped files*/

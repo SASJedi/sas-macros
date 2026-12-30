@@ -1,12 +1,28 @@
-/***************************************************************************
-  renamefiles.sas
-  Purpose: Rename files in a directory using a regular expression.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: renamefile.sas
-  Help: %renameFiles(?)
- ***************************************************************************/
+/**
+  @file renamefiles.sas
+  @brief Renames files in a directory using a regular expression.
+  @details Uses %translate to normalize the directory path and %renameFile
+  to rename each matching file. Members with no extension are treated as
+  folders and are not renamed. Default test mode is T.
+
+      %renameFiles(~/workshop,s/(^crs0)(\w*\.\w*)/cr0$2/,sas,Y,E)
+      %renameFiles(//server/folder/,s/(^abc)(\w*\.sas)/XYZ$2/)
+
+  @param [in] dir Fully qualified directory path. Required.
+  @param [in] regex Regular expression that finds and replaces text in the file name. Required.
+  @param [in] ext Single file extension. Optional.
+  @param [in] sub Look in subfolders. Y or N. Optional. Default: N.
+  @param [in] test Write test values to the log (T) or execute (E). Optional. Default: T.
+
+  <h4> SAS Macros </h4>
+  @li renamefile.sas
+  @li translate.sas
+
+  @note Call %renameFiles(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro renameFiles(dir,regex,ext,sub,test)/ minoperator;
    %local fileref rc did i n memname didc cmd nummem slash;
    %let MSGTYPE=NOTE;

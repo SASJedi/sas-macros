@@ -1,12 +1,22 @@
-/***************************************************************************
-  makeformat.sas
-  Purpose: Create a SAS format from a SAS data set.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %makeformat(?)
- ***************************************************************************/
+/**
+  @file makeformat.sas
+  @brief Creates a SAS format from a SAS data set.
+  @details Generates PROC FORMAT code, so it cannot be used in-line.
+
+      %makeformat($fmtCFCC,sashelp.ltheme,CFCC,,Name,Y)
+
+  @param [in] formatName Valid user-defined format name. Required.
+  @param [in] fromDataSet Data set used to create the format. Required.
+  @param [in] start Variable containing the lookup value or the start of a range. Required.
+  @param [in] end Variable containing the end of a range. Optional.
+  @param [in] label Variable containing the formatted value. Required.
+  @param [in] report Create a format report. N or Y. Optional. Default: N.
+
+  @note Call %makeformat(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro makeformat(formatName,fromDataSet,start,end,label,report);
 	/* Setup */
 	%local MsgType fmtType foundStart typeStart foundLabel typeLabel foundEnd typeEnd;
