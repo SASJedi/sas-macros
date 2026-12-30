@@ -1,8 +1,8 @@
 %macro renameFiles(dir,regex,ext,sub,test)/ minoperator;
   /***************************************************************************
    Created by Mark Jordan - http://go.sas.com/jedi
-   The macro program (renameFiles.sas) should be placed in your AUTOCALL path.
-   Also requires macro program renameFile.sas in autocall path.
+   The macro program (renamefiles.sas) should be placed in your AUTOCALL path.
+   Also requires macro program renamefile.sas in autocall path.
  ***************************************************************************/
    %local fileref rc did i n memname didc cmd nummem slash;
    %let MSGTYPE=NOTE;
