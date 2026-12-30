@@ -3,8 +3,10 @@
 ## Selected useful macros from my personal SAS macro library
 
 1. Clone this repository to a local path.
-2. Add the local path to your SASAUTOS autocall path. 
-3. Call the macro by name with ? as the parameter to get syntax help in the log
+2. Add the local path to your SASAUTOS autocall path.
+3. Call the macro by name with `?` as the first parameter to get syntax help in the log.
+
+On Linux and UNIX, autocall file names must be lowercase. The files in this repository use lowercase names.
 
 For example:
 
@@ -12,30 +14,46 @@ For example:
 %data2datastep(?)
 ```
 
-Produces this text in the SAS log:
+Produces help like this in the SAS log:
 
 ```
-   NOTE: DATA2DATASTEP macro help document:
-      Purpose: Converts a data set to a SAS DATA step.
-      Syntax: %DATA2DATASTEP(dsn<,lib,outlib,file,obs,fmt,lbl>)
-      dsn:    Name of the dataset to be converted. Required.
-      lib:    LIBREF of the original dataset. (Optional - if DSN is not fully qualified)
-      outlib: LIBREF for the output dataset. (Optional - default is WORK)
-      file:   Fully qualified filename for the DATA step code produced. (Optional)
-              Default is create_&outlib._&dsn._data.sas in the SAS default directory.
-      obs:    Max observations to include the created dataset.
-              (Optional) Default is MAX (all observations)
-      fmt:    Format the numeric variables in the output dataset like the original data set?
-              (YES|NO - Optional) Default is YES
-      lbl:    Reproduce column labels in the output dataset?
-              (YES|NO - Optional) Default is YES
-
-NOTE:   DATA2DATASTEP cannot be used in-line - it generates code.
+NOTE: DATA2DATASTEP macro help:
+NOTE- Purpose: Writes a SAS DATA step that re-creates a data set.
+NOTE- Syntax: %DATA2DATASTEP(dsn<,lib,outlib,file,obs,fmt,lbl>)
+NOTE- dsn:    Name of the dataset to be converted. Required.
+NOTE- lib:    LIBREF of the original dataset. (Optional)
+NOTE- outlib: LIBREF for the output dataset. (Optional)
+NOTE- file:   Fully qualified filename for DATA step code. (Optional)
+NOTE-         Default is create_&outlib._&dsn._data.sas
+NOTE-         in the SAS default directory.
+NOTE- obs:    Max observations to include the created dataset.
+NOTE-         (Optional) Default is MAX (all observations)
+NOTE- fmt:    Copy numeric variable formats?
+NOTE-         (YES|NO - Optional) Default is YES
+NOTE- lbl:    Copy column labels?
+NOTE-         (YES|NO - Optional) Default is YES
+NOTE- CAVEATS:
+NOTE- DATA2DATASTEP generates code and cannot be used in-line.
+NOTE- Character formats are ignored.
 ```
 
-Further notes:
+`%macro(?)` prints help and returns without doing the macro's normal work.
+
+Macros with no required inputs still take `?` as the first argument:
+
+```sas
+%whereAmI(?)
+%sysinfo(?)
+%getPath(?)
+%passinfo(?)
+```
+
+`%passinfo` now has a dummy `help` parameter so `?` can be detected. Call it as `%passinfo()` or `%passinfo(?)`. `%passinfo()` runs the same session report as the old `%passinfo` call.
+
+Further notes for `%data2datastep`:
 
 * Every FORMAT in the original data must have a corresponding INFORMAT of the same name.
 * Data set label is automatically re-created.
-* Only numeric column formats can be re-created, character column formats are ingnored.
-* Use !HELP to print these notes.
+* Only numeric column formats can be re-created; character column formats are ignored.
+
+To check `?` help for every public macro, run `tests/help_question.sas` with this library on SASAUTOS.
