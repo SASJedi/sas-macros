@@ -22,8 +22,8 @@
    %PUT ;
    %PUT &MSGTYPE-  Example:;
    %PUT &MSGTYPE-  Benchmarking a program:;
-   %PUT &MSGTYPE-  %NRSTR(%benchmark%(s:\workshop\MyProgram1.sas);
-   %PUT &MSGTYPE-  %NRSTR(           ,s:\workshop\MyProgram2.sas,6,Y%));
+   %PUT &MSGTYPE-  %NRSTR(%benchmark%(~/workshop/MyProgram1.sas);
+   %PUT &MSGTYPE-  %NRSTR(           ,~/workshop/MyProgram2.sas,6,Y%));
    %PUT &MSGTYPE-  *************************************************************;
    %PUT ;
    %PUT NOTE:  Use %NRSTR(%%)&SYSMACRONAME%nrstr(%(?%)) for help.;

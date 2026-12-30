@@ -30,7 +30,7 @@
          %PUT &TYPE-         Default: 5.;
          %PUT;
          %PUT &TYPE-  Examples:;
-         %PUT &TYPE-  %NRSTR(%%)&SYSMACRONAME(C:\temp\MyProgram.sas);
+         %PUT &TYPE-  %NRSTR(%%)&SYSMACRONAME(~/temp/MyProgram.sas);
          %PUT &TYPE-  %NRSTR(%%)&SYSMACRONAME(/home/myID/myfile.csv,date9.);
          %PUT;
          %PUT &TYPE-  *************************************************************;

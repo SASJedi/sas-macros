@@ -29,7 +29,7 @@
       %PUT &TYPE-    outencoding=(optional) encoding of the output file.;
       %PUT ;
       %PUT &TYPE-  Example: ;
-      %PUT &TYPE-  %NRSTR(%%)&SYSMACRONAME(c:\temp,bad text,good text,WLATIN1,UTF-8);
+      %PUT &TYPE-  %NRSTR(%%)&SYSMACRONAME(~/temp,bad text,good text,WLATIN1,UTF-8);
       %PUT ;
       %PUT &TYPE-  *************************************************************;
       %PUT ;

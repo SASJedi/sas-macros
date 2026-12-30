@@ -30,7 +30,7 @@
          %PUT &MSGTYPE-     newname = file new name;
          %PUT;
          %PUT &MSGTYPE-  Example:;
-         %PUT &MSGTYPE-  %NRSTR(%%)%superq(sysmacroname)(c:\temp,myfile.txt,yourfile.txt);
+         %PUT &MSGTYPE-  %NRSTR(%%)%superq(sysmacroname)(~/temp,myfile.txt,yourfile.txt);
          %PUT;
          %PUT &MSGTYPE- *************************************************************;
          %PUT;

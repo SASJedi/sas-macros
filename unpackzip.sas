@@ -27,13 +27,13 @@
    %PUT ;
    %let MSGTYPE=NOTE;
    %PUT &MSGTYPE-  Examples:;
-   %PUT &MSGTYPE-  Unpacking a zip file to s:/workshop, with ZIP file saved in;
-   %PUT &MSGTYPE-  s:/workshop:;
-   %PUT &MSGTYPE-  %NRSTR(%%)&sysmacroname(s:/workshop,myZip.zip);
+   %PUT &MSGTYPE-  Unpacking a zip file to ~/workshop, with ZIP file saved in;
+   %PUT &MSGTYPE-  ~/workshop:;
+   %PUT &MSGTYPE-  %NRSTR(%%)&sysmacroname(~/workshop,myZip.zip);
    %PUT ;
-   %PUT &MSGTYPE-  Unpacking a zip file to s:/workshop, with ZIP file saved in;
+   %PUT &MSGTYPE-  Unpacking a zip file to ~/workshop, with ZIP file saved in;
    %PUT &MSGTYPE-  in a subdirectory named "data":;
-   %PUT &MSGTYPE-  %NRSTR(%%)&sysmacroname(s:/workshop,myZip.zip,data);
+   %PUT &MSGTYPE-  %NRSTR(%%)&sysmacroname(~/workshop,myZip.zip,data);
    %PUT &MSGTYPE-  *************************************************************;
    %PUT ;
    %PUT NOTE:  Use %NRSTR(%%)&SYSMACRONAME%nrstr(%(?%)) for help.;

@@ -30,11 +30,11 @@
          %PUT &TYPE-  byte size|created datetime|modified datetime if a file is specified.;
          %PUT &TYPE-;
          %PUT &TYPE-  Example:;
-         %PUT &TYPE-  %NRSTR(%%fileattribs%(c:\no_such_folder%));
+         %PUT &TYPE-  %NRSTR(%%fileattribs%(~/no_such_folder%));
          %PUT &TYPE-  returns ERROR;
-         %PUT &TYPE-  %NRSTR(%%fileattribs%(c:\temp%));
+         %PUT &TYPE-  %NRSTR(%%fileattribs%(~/temp%));
          %PUT &TYPE-  returns DIR;
-         %PUT &TYPE-  %NRSTR(%%fileattribs%(c:\temp\test.csv%));
+         %PUT &TYPE-  %NRSTR(%%fileattribs%(~/temp/test.csv%));
          %PUT &TYPE-  returns 255|16JUN2020:00:00:00|16JUN2020:00:00:00;
          %PUT &TYPE-  *************************************************************;
          %PUT;
