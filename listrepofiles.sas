@@ -1,12 +1,27 @@
-/***************************************************************************
-  listrepofiles.sas
-  Purpose: List files in a GitHub repository branch.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %listRepoFiles(?)
- ***************************************************************************/
+/**
+  @file listrepofiles.sas
+  @brief Lists files in a GitHub repository branch.
+  @details Calls the GitHub trees API and prints the matching paths.
+  The proxy parameters are keyword parameters.
+
+      %listRepoFiles(SASJedi,sas-macros)
+      %listRepoFiles(SASJedi,sas-macros,,sas)
+      %listRepoFiles(SASJedi,sas-macros,proxyhost=myhost.example.com,proxyport=898)
+
+  @param [in] user GitHub user or organization that owns the repository. Required.
+  @param [in] repo Repository name. Required.
+  @param [in] branch Branch name. Optional. Default: master.
+  @param [in] extension File extension filter. Optional. Default: all files.
+  @param [in] proxyhost= (blank) Proxy server host name. Optional.
+  @param [in] proxyport= (blank) Proxy server port number. Optional.
+  @param [in] proxyusername= (blank) Proxy server user name. Optional.
+  @param [in] proxypassword= (blank) Proxy server password. Optional.
+
+  @note Call %listRepoFiles(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro listRepoFiles(user,repo,branch,extension,proxyhost=,proxyport=,proxyusername=,proxypassword=);
 %local MSGTYPE RC parm1 parm2 parm3 parm4 parm5 parm6 parm7 parm8 parm9;
 %let MSGTYPE=NOTE;
@@ -33,8 +48,8 @@
    %PUT &MSGTYPE-       &parm4 = file extension                  (default: all files);
    %PUT &MSGTYPE-       &parm5 = Proxy server host name          (default: option not used);
    %PUT &MSGTYPE-       &parm6 = Proxy server port number        (default: option not used);
-   %PUT &MSGTYPE-       &parm7 = Your proxy server user name (default: option not used);
-   %PUT &MSGTYPE-       &parm8 = Your proxy server password  (default: option not used);
+   %PUT &MSGTYPE-       &parm7 = proxyusername: Your proxy server user name (default: option not used);
+   %PUT &MSGTYPE-       &parm8 = proxypassword: Your proxy server password  (default: option not used);
    %PUT %str( );
    %let MSGTYPE=NOTE;
    %PUT &MSGTYPE-  Examples:;

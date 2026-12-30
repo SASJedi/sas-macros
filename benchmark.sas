@@ -1,12 +1,30 @@
-/***************************************************************************
-  benchmark.sas
-  Purpose: Compare elapsed time, CPU time, and memory for two SAS programs.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: benchmarkreport.sas, benchmarkparse.sas, passinfo.sas
-  Help: %Benchmark(?)
- ***************************************************************************/
+/**
+  @file benchmark.sas
+  @brief Compares elapsed time, CPU time, and memory for two SAS programs.
+  @details Runs each program in a separate SAS process, parses the logs, and
+  reports the results. The current implementation launches SAS with a Windows
+  path and backslash temporary files.
+
+      %benchmark(~/workshop/MyProgram1.sas,~/workshop/MyProgram2.sas,6,Y)
+
+  This file also defines %passinfo, which the temporary benchmark programs
+  call. The public %passinfo macro is documented in passinfo.sas.
+
+  @param [in] ProgramFile1 Fully qualified filename of the first program. Required.
+  @param [in] ProgramFile2 Fully qualified filename of the second program. Required.
+  @param [in] TimesToRun Number of times to run each program. Optional. Default: 5.
+  @param [in] Details Include the detailed data report. Y or N. Optional. Default: N.
+
+  <h4> SAS Macros </h4>
+  @li benchmarkparse.sas
+  @li benchmarkreport.sas
+  @li passinfo.sas
+
+  @note Call %Benchmark(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro Benchmark(ProgramFile1,ProgramFile2,TimesToRun,Details);
 %let MSGTYPE=NOTE;
 %if %superq(ProgramFile1)=? %then %do;
@@ -104,15 +122,8 @@ options xwait;
 %BenchmarkReport(work.logparse_data,%qscan(%SUPERQ(ProgramFile1),-1,%str(/\)),%qscan(%SUPERQ(ProgramFile2),-1,%str(/\)),%SUPERQ(TimesToRun))
 %mend BenchMark;
 
-/***************************************************************************
-  passinfo (defined in benchmark.sas)
-  Purpose: Print session information to the SAS log for performance analysis.
-  Created by SAS support sample, adapted in this library
-  Last Modified: 2026-12-30
-  AUTOCALL: compiled with benchmark.sas
-  Dependencies: none
-  Help: %passinfo(?)
- ***************************************************************************/
+/* Nested %passinfo definition used by the temporary benchmark programs.
+   The public autocall macro is passinfo.sas. */
 %macro passinfo(help);
   %if %superq(help)=? %then %do;
      %put;

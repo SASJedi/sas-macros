@@ -1,12 +1,25 @@
-/***************************************************************************
-  copyfiles.sas
-  Purpose: Copy files from one directory to another.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: copyfile.sas
-  Help: %copyfiles(?)
- ***************************************************************************/
+/**
+  @file copyfiles.sas
+  @brief Copies files from one directory to another.
+  @details Uses %copyfile for each file. If the target directory does not
+  exist, the macro tries to create it. Members with no extension are treated
+  as directories.
+
+      %copyfiles(~/data/dir1,~/backups/dir1)
+      %copyfiles(~/data/mySourceDir,~/data/myTargetDir,NO)
+
+  @param [in] srcdir Full path to the source directory. Required.
+  @param [in] tgtdir Full path to the target directory. Required.
+  @param [in] subdirs Copy subdirectories too. YES or NO. Optional. Default: YES.
+
+  <h4> SAS Macros </h4>
+  @li copyfile.sas
+
+  @note Call %copyfiles(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro copyfiles(srcdir, tgtdir, subdirs)/minoperator;
 	%local nmem numfiles numdir thisext fileref msgtype;
 	%let msgtype=NOTE;

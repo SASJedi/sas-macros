@@ -1,12 +1,25 @@
-/***************************************************************************
-  fileattribs.sas
-  Purpose: Return attributes of an external file or directory.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: translate.sas
-  Help: %fileattribs(?)
- ***************************************************************************/
+/**
+  @file fileattribs.sas
+  @brief Returns attributes of an external file or directory.
+  @details Converts backslashes to forward slashes with %translate.
+
+      %fileattribs(~/no_such_folder)
+      %fileattribs(~/temp)
+      %fileattribs(~/temp/test.csv)
+
+  @param [in] filename Fully qualified file or directory name. Required.
+
+  @return ERROR if an error occurred, DIR for a directory, or
+  size|created|modified for a file.
+
+  <h4> SAS Macros </h4>
+  @li translate.sas
+
+  @note Call %fileattribs(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro fileattribs(filename)/minoperator;
    %local rc did fid fidc type thisfile response;
    %let type=NOTE;

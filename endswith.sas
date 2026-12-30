@@ -1,12 +1,24 @@
-/***************************************************************************
-  endswith.sas
-  Purpose: Return variable names that end with a specified suffix.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: exist.sas
-  Help: %EndsWith(?)
- ***************************************************************************/
+/**
+  @file endswith.sas
+  @brief Returns variable names that end with a specified suffix.
+  @details Uses %exist, then reads SASHELP.VCOLUMN.
+
+      %EndsWith(sashelp.class,ght)
+
+  @param [in] DSN Data set whose variable names are searched. Optional.
+  Default: &SYSLAST.
+  @param [in] Suffix Text that the variable names must end with. Required.
+
+  @return Space-delimited list of matching variable names.
+
+  <h4> SAS Macros </h4>
+  @li exist.sas
+
+  @note Call %EndsWith(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %Macro EndsWith(DSN,Suffix);
    %local dsid varlist rc whr lib ds MSGTYPE;
    /* Self documentation */

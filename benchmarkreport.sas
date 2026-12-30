@@ -1,12 +1,23 @@
-/***************************************************************************
-  benchmarkreport.sas
-  Purpose: Report benchmark results produced by %benchmarkparse.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %BenchmarkReport(?)
- ***************************************************************************/
+/**
+  @file benchmarkreport.sas
+  @brief Reports benchmark results produced by %benchmarkparse.
+  @details Designed to be called by %benchmark. Defines a nested
+  %auto_outliers macro for the detail report.
+
+      %BenchmarkReport(work.logparse_data,MyProgram1,MyProgram2,5)
+
+  @param [in] dsn Data set produced by %benchmarkparse. Optional.
+  Default: work.logparse_data.
+  @param [in] FileName1 First program file name. Required for the report labels.
+  @param [in] FileName2 Second program file name. Required for the report labels.
+  @param [in] TimesToRun Number of times the programs were run. Optional. Default: 5.
+  @param [in] Details Include the detailed data report. Y or N. Optional. Default: N.
+
+  @note Call %BenchmarkReport(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro BenchmarkReport(dsn,FileName1,FileName2,TimesToRun,Details);
    %let MSGTYPE=NOTE;
    %if %superq(dsn)=? %then

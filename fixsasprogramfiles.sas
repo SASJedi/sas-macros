@@ -1,12 +1,26 @@
-/***************************************************************************
-  fixsasprogramfiles.sas
-  Purpose: Find and replace text in SAS program files in a folder tree.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: exist.sas, fileattribs.sas, findfiles.sas, translate.sas
-  Help: %FixSASProgramFiles(?)
- ***************************************************************************/
+/**
+  @file fixsasprogramfiles.sas
+  @brief Finds and replaces text in SAS program files in a folder tree.
+  @details findme is matched literally and case-insensitively. Each matching
+  file is written beside the original with a _mod suffix. %findfiles locates
+  the .sas files and itself calls %exist, %fileattribs, and %translate.
+
+      %FixSASProgramFiles(~/temp,bad text,good text,WLATIN1,UTF-8)
+
+  @param [in] dir Fully qualified starting directory. Required.
+  @param [in] findme Literal text to find, matched case-insensitively. Required.
+  @param [in] fixme Text that replaces findme. Required.
+  @param [in] inencoding Encoding of the input file. Optional.
+  @param [in] outencoding Encoding of the output file. Optional.
+
+  <h4> SAS Macros </h4>
+  @li findfiles.sas
+
+  @note Call %FixSASProgramFiles(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro FixSASProgramFiles(dir,findme,fixme,inencoding,outencoding)/minoperator;
 %local type i;
 %let type=NOTE;

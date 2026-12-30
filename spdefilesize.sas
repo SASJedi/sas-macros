@@ -1,12 +1,22 @@
-/***************************************************************************
-  spdefilesize.sas
-  Purpose: Report SPDE data set sub-file sizes and their total.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: exist.sas, findfiles.sas
-  Help: %spdeFileSize(?)
- ***************************************************************************/
+/**
+  @file spdefilesize.sas
+  @brief Reports SPDE data set sub-file sizes and their total.
+  @details Uses %exist and %findfiles to locate the SPDE component files.
+
+      %spdeFileSize(spdelib,myTable)
+
+  @param [in] libref Libref of the SPDE library. Required.
+  @param [in] dsn Name of the data set in the SPDE library. Required.
+
+  <h4> SAS Macros </h4>
+  @li exist.sas
+  @li findfiles.sas
+
+  @note Call %spdeFileSize(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro spdeFileSize(libref,dsn);
 %local MsgType;
 %let MsgType=NOTE;

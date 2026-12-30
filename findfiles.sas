@@ -1,12 +1,29 @@
-/***************************************************************************
-  findfiles.sas
-  Purpose: List files in a directory, optionally writing them to a data set.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: exist.sas, fileattribs.sas, translate.sas
-  Help: %findfiles(?)
- ***************************************************************************/
+/**
+  @file findfiles.sas
+  @brief Lists files in a directory, optionally writing them to a data set.
+  @details Uses %translate, %exist, and %fileattribs. Recurses into
+  subdirectories when sub is Y.
+
+      %findfiles(~/temp,csv)
+      %findfiles(//server/folder/,xls xlsx xlsm,work.myfiles)
+      %findfiles(~/workshop,sas,work.pgm_files,N)
+
+  @param [in] dir Fully qualified directory path. Required.
+  @param [in] ext Space-delimited list of file extensions. Optional. Default: ALL.
+  @param [in] dsn Data set to store the file names. Optional. If blank, the
+  list is written to the log.
+  @param [in] sub Look in subfolders. Y or N. Optional. Default: Y.
+
+  <h4> SAS Macros </h4>
+  @li exist.sas
+  @li fileattribs.sas
+  @li translate.sas
+
+  @note Call %findfiles(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro findfiles(dir,ext,dsn,sub) / minoperator;
 %local fileref rc did i n memname didc cmd nummem rootdirlen;
 %let MsgType=NOTE;

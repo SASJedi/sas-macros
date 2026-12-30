@@ -1,12 +1,23 @@
-/***************************************************************************
-  filemove.sas
-  Purpose: Move a file from one directory to another.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %fileMove(?)
- ***************************************************************************/
+/**
+  @file filemove.sas
+  @brief Moves a file from one directory to another.
+  @details Copies the file with FCOPY, then deletes the source. Backslashes
+  in the paths are converted to forward slashes.
+
+      %fileMove(abc.txt,~/temp/source,~/temp/target)
+      %fileMove(old.csv,~/temp/source,~/temp/target,new.csv)
+
+  @param [in] fileName Name of the file to move. Required.
+  @param [in] sourcePath Path where the source file is located. Required.
+  @param [in] targetPath Path to which the file is moved. Required.
+  @param [in] newFileName New name for the moved file. Optional.
+  Default: fileName.
+
+  @note Call %fileMove(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro fileMove(fileName, sourcePath, targetPath,newFileName);
 %local MsgType;
 %let MsgType=NOTE;
