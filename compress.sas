@@ -1,6 +1,7 @@
 %macro compress(source,chars,mod);
 %local MsgType;
 %let MsgType=NOTE;
+%if %superq(source)=? %then %goto Syntax;
 %if %superq(source)= %then %do; 
    %let MsgType=ERROR;
    %put;
@@ -9,7 +10,7 @@
    %put;
    %goto Syntax; 
 %end;
-%if %SUPERQ(source)= ? %then %do;
+%goto AfterHelp;
 %Syntax:
    %put;
    %put &MsgType: &SYSMACRONAME documentation:;
@@ -30,7 +31,7 @@
    %put &MsgType- Use ? to print documentation to the SAS log.;
    %put;
    %return;
-%end; 
+%AfterHelp:
 	%if %superq(chars)= and %superq(mod)= %then %let chars=%str( );
 	%sysfunc(compress(%superq(source),%superq(chars),%superq(mod)))
 %mend compress;

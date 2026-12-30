@@ -11,7 +11,7 @@
     - translate.sas
  ***************************************************************************/
 %let type=NOTE;
-%if %qsubstr(%superq(dir),1,1) in ! ?  %then 
+%if %superq(dir)=? %then
    %do;
       %let type=NOTE;
 %syntax:

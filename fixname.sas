@@ -1,15 +1,7 @@
 %macro fixname(badname);
 %local MsgType;
 %let MsgType=NOTE;
-%if %superq(badname)= %then %do; 
-   %let MsgType=ERROR;
-   %put;
-   %PUT &MsgType: *&SYSMACRONAME ERROR *******************************;
-   %put &MsgType- You must supply a name.;
-   %put;
-   %goto Syntax; 
-%end;
-%if %SUPERQ(badname)=%str(?)  %then %do;
+%if %superq(badname)=? %then %do;
    %PUT &MsgType: *&SYSMACRONAME Documentation *******************************;
 %Syntax:
    %PUT &MsgType-;
@@ -23,6 +15,14 @@
    %put;
    %return;
 %end; 
+%if %superq(badname)= %then %do; 
+   %let MsgType=ERROR;
+   %put;
+   %PUT &MsgType: *&SYSMACRONAME ERROR *******************************;
+   %put &MsgType- You must supply a name.;
+   %put;
+   %goto Syntax; 
+%end;
 
    %if %datatyp(%substr(%superq(badname),1,1))=NUMERIC 
 		%then %let badname=_%superq(badname);

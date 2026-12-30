@@ -8,8 +8,6 @@
 ******************************************************************************/
    %local dsid varlist rc whr lib ds MSGTYPE;
    /* Self documentation */
-   %if &DSN= %then
-      %let DSN=&SYSLAST;
    %let MSGTYPE=NOTE;
    %if %superq(DSN)=? %then
       %do;
@@ -30,6 +28,8 @@
 
          %return;
       %end;
+   %if &DSN= %then
+      %let DSN=&SYSLAST;
    /* Parameter Validation */
    %if &suffix= %then
       %do;

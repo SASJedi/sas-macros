@@ -8,6 +8,7 @@
    ******************************************************************************/
    %local rc did fid fidc type thisfile response;
    %let type=NOTE;
+   %if %superq(filename)=? %then %goto Syntax;
    %if %superq(filename)= %then
       %do;
          %let type=ERROR;
@@ -38,8 +39,6 @@
 
          %RETURN;
       %end;
-   %if %superq(filename)=? %then %goto Syntax;
-
    %let filename=%translate(%superq(filename),/,\);
    %let rc=%sysfunc(filename(thisfile,&filename));
    %if &rc = 0 %then

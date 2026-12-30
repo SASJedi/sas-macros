@@ -5,6 +5,7 @@
    ***************************************************************************/
    %local fileref rc did n memname didc file dir FileDate type;
    %let type=NOTE;
+   %if %superq(fname)=? %then %goto syntax;
    %if %superq(fname)= %then
       %do;
          %let type=ERROR;
@@ -31,8 +32,6 @@
 
          %RETURN;
       %end;
-   %if %superq(fname)=? %then %goto syntax;
-
    %let file=%qscan(%superq(fname),-1,%str(\/));
    %if %length(&file)=%length(&fname) %then
       %let dir=.;

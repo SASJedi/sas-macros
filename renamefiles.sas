@@ -6,6 +6,7 @@
  ***************************************************************************/
    %local fileref rc did i n memname didc cmd nummem slash;
    %let MSGTYPE=NOTE;
+   %if %superq(dir)=? %then %goto syntax;
    %if %superq(dir)= %then %do;
       %let MSGTYPE=ERROR;
       %PUT ;
@@ -41,7 +42,6 @@
       %PUT ;
       %RETURN;
    %end;
-   %if %qsubstr(%SUPERQ(dir),1,1)=! or %superq(dir)=? %then %goto syntax;
    %if %superq(regex)= %then %do;
       %let MSGTYPE=ERROR;
       %PUT ;

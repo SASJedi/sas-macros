@@ -9,7 +9,7 @@
    Updated 2020/02/08 - better handling of help request.
   ***************************************************************************/
 %local where;
-%if %qsubstr(%qupcase(%superq(opt))xx,1,1) in ! ?  %then 
+%if %superq(opt)=? %then
    %do;
    %PUT ;
    %PUT NOTE:  *&SYSMACRONAME MACRO Documentation *******************************;

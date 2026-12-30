@@ -7,7 +7,7 @@
     - none
 ******************************************************************************/
    %let MSGTYPE=NOTE;
-   %if %SUPERQ(help) ne %then
+   %if %superq(help)=? %then
       %do;
    %syntax:
          %PUT;
@@ -16,7 +16,7 @@
          %PUT &MSGTYPE- This macro reports on SAS sytem information.;
          %PUT;
          %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&sysmacroname(<help>);
-         %PUT &MSGTYPE-     help = (Optional) print these instructions in the log.;
+         %PUT &MSGTYPE-     help = (Optional) use ? to print these instructions in the log.;
          %PUT;
          %PUT &MSGTYPE-  Example:;
          %PUT &MSGTYPE-  %NRSTR(%%)&sysmacroname();

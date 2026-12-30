@@ -4,7 +4,7 @@
 	%let MsgType=NOTE;
 	
 	/* Self-documentation */
-	%if %SUPERQ(dsn)= ? %then %do;
+	%if %superq(dsn)=? %then %do;
 	%Syntax:
 	   %put;
 	   %put &MsgType: &SYSMACRONAME documentation:;

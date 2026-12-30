@@ -3,10 +3,8 @@
    Created by Mark Jordan - http://go.sas.com/jedi
    Save the macro source code file (today.sas) in the AUTOCALL path. 
   ***************************************************************************/
-   /* Set format to DATE9. default if user did not supply a format */
-   %if %superq(fmt)= %then %let fmt=date9.;
    /* If the user requests help, supply documentation in the SAS log */
-   %if %qsubstr(%SUPERQ(fmt),1,1)=! or %superq(fmt)=? %then 
+   %if %superq(fmt)=? %then
 	%do;
          %let MsgType=NOTE;
          %PUT &MSGTYPE:  &SYSMACRONAME MACRO &MSGTYPE ********************************;
@@ -23,6 +21,8 @@
          %PUT &MSGTYPE-  *************************************************************;
          %RETURN;
    %end;
+   /* Set format to DATE9. default if user did not supply a format */
+   %if %superq(fmt)= %then %let fmt=date9.;
    /* Validate that FMT is a valid SAS name */
    %if %qsysfunc(notname(%qsysfunc(compress(%superq(fmt),'.')))) %then %do;
       %let MsgType=ERROR;

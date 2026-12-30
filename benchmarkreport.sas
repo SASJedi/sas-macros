@@ -36,7 +36,6 @@
          %PUT ;
          %RETURN;
       %end;
-   %if %qsubstr(%SUPERQ(dsn),1,1)=! or %superq(dsn)=? %then goto Syntax;
    %if %SUPERQ(DSN)= %then
       %do;
          %let DSN=work.logparse_data;

@@ -2,6 +2,7 @@
    %local msgtype libname memname type prefix maxval stop;
    /* Begin Self-documentation parameter validation code */
    %let MSGTYPE=NOTE;
+   %if %superq(table)=? %then %goto syntax;
    %if %superq(table)= %then
       %do;
          %let MSGTYPE=ERROR;
@@ -34,8 +35,6 @@
 
          %return;
       %end;
-   %if %superq(table)=? or %qupcase(%superq(table))=!HELP %then
-   %if %qsubstr(%SUPERQ(table),1,1)=! or %superq(table)=? %then %goto syntax;
    %if %superq(column)= %then
       %do;
          %let MSGTYPE=ERROR;

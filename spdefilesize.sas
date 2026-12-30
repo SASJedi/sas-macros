@@ -1,7 +1,7 @@
 ﻿%macro spdeFileSize(libref,dsn);
 %local MsgType;
 %let MsgType=NOTE;
-%if %SUPERQ(libref)= ? %then %do;
+%if %superq(libref)=? %then %do;
 %Syntax:
    %put &MsgType- ;
    %put &MsgType: &SYSMACRONAME documentation:;

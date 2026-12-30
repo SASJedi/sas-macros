@@ -4,6 +4,7 @@
    This macro program (vlabel.sas) should be placed in your AUTOCALL path.
   ***************************************************************************/
 %let MSGTYPE=NOTE;
+%if %superq(dsn)=? %then %goto Syntax;
 %if %SUPERQ(dsn)= %then %do;
    %let MSGTYPE=ERROR;
    %PUT &MSGTYPE:  *&sysmacroname ERROR ***********************************************;
@@ -11,12 +12,12 @@
    %PUT &MSGTYPE-  the variable label;
    %goto Syntax;
 %end;
-%if %superq(dsn)=? 
-   %then %do;
+%goto AfterHelp;
+%syntax:
    %PUT &MSGTYPE:  *&SYSMACRONAME Documentation ***************************************;
    %PUT &MSGTYPE-  This macro returns the text of the label associated with ;
    %PUT &MSGTYPE-  a variable or, if there is no label, the variable name;
-%syntax: %put;
+   %put;
    %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&sysmacroname%nrstr(%(dsn,var%));
    %PUT &MSGTYPE-     dsn=data set name;
    %PUT &MSGTYPE-     var=variable name for which to retrieve the label;
@@ -25,8 +26,7 @@
    %PUT &MSGTYPE-  %NRSTR(%%)&sysmacroname%nrstr(%(sashelp.cars,weight%));
    %PUT &MSGTYPE-  *************************************************************;
    %RETURN;
-%end;
-%if %qsubstr(%SUPERQ(dsn),1,1)=! or %superq(dsn)=? %then %goto Syntax; 
+%AfterHelp:
 
    %local dsid vnum label rc i;
    %if %sysfunc(exist( %superq(dsn)))=0 %then %do;

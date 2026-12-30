@@ -4,7 +4,7 @@
 	%let MsgType=NOTE;
 	
 	/* Self-documentation */
-	%if %SUPERQ(memname)= ? %then %do;
+	%if %superq(memname)=? %then %do;
 	%Syntax:
 	   %put &MsgType- ;
 	   %put &MsgType: &SYSMACRONAME documentation:;

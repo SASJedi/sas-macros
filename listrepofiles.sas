@@ -15,7 +15,7 @@
 %let parm7=proxyusername;
 %let parm8=proxypassword;
 
-%if %superq(&parm1)=? %then %do;
+%if %superq(user)=? %then %do;
    %PUT &MSGTYPE:  *&SYSMACRONAME Documentation *******************************;
 %syntax: %put;
    %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&SYSMACRONAME(&parm1,&parm2<,&parm3,&parm4,&parm5=,&parm6=,&parm7=,&parm8=>);

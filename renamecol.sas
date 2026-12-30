@@ -1,6 +1,7 @@
 %macro renameCol(dsn,rename,label,format);
    %local lib i msgtype;
    %let msgtype=NOTE;
+   %if %superq(dsn)=? %then %goto syntax;
    %if %superq(dsn)= %then %do;
       %let msgtype=ERROR;
       %put &msgtype: You must specify a data set name;
@@ -38,7 +39,6 @@
       %put;
       %goto Syntax;
    %end;
-   %if %qsubstr(%SUPERQ(dsn),1,1)=! or %superq(dsn)=? %then %goto syntax;
    %if %sysfunc(exist(%superq(dsn)))=0 %then %do;
       %let msgtype=ERROR;
       %put &msgtype: &SYSMACRONAME: You must specify a valid dataset name;

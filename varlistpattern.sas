@@ -20,16 +20,17 @@ No SAS code is generated - can be used in-line
 %local dsid prxPattern prxMatch rc nVars varname i _varType varlist ls;
 
 %let MSGTYPE=NOTE;
+%if %superq(dsn)=? %then %goto Syntax;
 %if %sysevalf( %superq(dsn) = , boolean ) = 1 %then %do;
    %let MSGTYPE=ERROR;
    %PUT &MSGTYPE:  *&sysmacroname ERROR ***************************************;
    %PUT &MSGTYPE-  You must specify a data set name;
    %goto Syntax;
 %end;
-%if %qsubstr(%SUPERQ(dsn),1,1)=! or %superq(dsn)=? 
-   %then %do;
+%goto AfterHelp;
+%syntax:
    %PUT &MSGTYPE:  *&SYSMACRONAME Documentation *******************************;
-%syntax: %put;
+   %put;
    %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&SYSMACRONAME%NRSTR(%(dsn,pattern,varType,runType%));
    %PUT &MSGTYPE-     DSN:     Data set name (Required);
    %PUT &MSGTYPE-     pattern: Pattern describing the desired names;
@@ -49,7 +50,7 @@ No SAS code is generated - can be used in-line
    %PUT &MSGTYPE-  *************************************************************;
    %PUT ;
    %RETURN;
-%end;
+%AfterHelp:
 
 /* If pattern not specified, get all variables */
 %if %sysevalf( %superq(pattern) = , boolean ) = 1 or %superq(pattern)= %str(*)  %then %do;

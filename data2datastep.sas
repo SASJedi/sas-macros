@@ -1,9 +1,15 @@
 ﻿%macro data2datastep(dsn,lib,outlib,file,obs,fmt,lbl);
 	%local varlist fmtlist inputlist msgtype;
+	%let msgtype=NOTE;
+
+	%if %superq(dsn)=? %then
+		%do;
+			%put &msgtype: * &SYSMACRONAME help ************************************;
+			%goto Syntax;
+		%end;
 
 	%if %superq(obs)= %then
 		%let obs=MAX;
-	%let msgtype=NOTE;
 
 	%if %superq(dsn)= %then
 		%do;
@@ -48,12 +54,6 @@
 		%end;
 
 	%let dsn=%qupcase(%superq(dsn));
-
-	%if %superq(dsn)=? %then
-		%do;
-			%put &msgtype: * &SYSMACRONAME help ************************************;
-			%goto Syntax;
-		%end;
 
 	%if %superq(fmt)= %then
 		%let fmt=YES;

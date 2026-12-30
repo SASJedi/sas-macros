@@ -1,7 +1,7 @@
 %macro fileMove(fileName, sourcePath, targetPath,newFileName);
 %local MsgType;
 %let MsgType=NOTE;
-%if %SUPERQ(fileName)= ? %then %do;
+%if %superq(fileName)=? %then %do;
 %Syntax:
    %put;
    %put &MsgType: &SYSMACRONAME documentation:;

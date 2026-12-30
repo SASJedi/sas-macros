@@ -4,6 +4,7 @@
     This macro program (fileexist.sas) should be placed in your AUTOCALL path.
    ***************************************************************************/
    %let type=NOTE;
+   %if %superq(fname)=? %then %goto syntax;
    %if %superq(fname)= %then
       %do;
          0
@@ -27,7 +28,5 @@
 
          %RETURN;
       %end;
-   %if %superq(fname)=? %then %goto syntax;
-
    %sysfunc(fileexist(%superq(fname)))
 %mend fileexist;

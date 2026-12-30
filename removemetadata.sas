@@ -5,6 +5,7 @@
      AUTOCALL path
    ***************************************************************************/
    %let MSGTYPE=NOTE;
+   %if %superq(dsn)=? %then %goto Syntax;
    %if %SUPERQ(dsn)= %then
       %do;
          %let MSGTYPE=ERROR;
@@ -38,7 +39,6 @@
 
          %RETURN;
       %end;
-   %if %qsubstr(%SUPERQ(dsn),1,1)=! or %superq(dsn)=? %then %goto Syntax;
    %if %superq(attribs)= %then
       %let attribs=FIL;
    %else %let attribs=%qupcase(%superq(attribs));

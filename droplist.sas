@@ -7,8 +7,8 @@
     - none
 ******************************************************************************/
    %local DropList DS LIB Rows;
-   %global &listvar;
    %let MSGTYPE=NOTE;
+   %if %superq(dsn)=? %then %goto syntax;
    %if %SUPERQ(dsn)= %then
       %do;
          %let MSGTYPE=ERROR;
@@ -35,8 +35,7 @@
          %PUT;
          %return;
       %end;
-   %if %superq(dsn)=? %then
-      %goto syntax;
+   %global &listvar;
    %if %SUPERQ(listvar)= %then
       %do;
          %let MSGTYPE=ERROR;

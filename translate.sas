@@ -23,7 +23,6 @@
          %PUT &MSGTYPE-  *************************************************************;
          %RETURN;
    %end;
-   %if %qsubstr(%SUPERQ(text),1,1)=! or %superq(text)=? %then %goto syntax;
    /* Produce the translated text*/
    %qsysfunc(translate(%superq(text),%superq(to),%superq(from)))
 %mend;

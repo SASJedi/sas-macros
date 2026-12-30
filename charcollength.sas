@@ -1,6 +1,7 @@
 %macro charColLength(dsn, col);
    %local length msgtype;
    %let msgtype=NOTE;
+   %if %superq(dsn)=? %then %goto syntax;
    %if %superq(dsn)= %then %do;
       %let msgtype=ERROR;
       %put &msgtype: You must specify a data set name;
@@ -19,7 +20,6 @@
       %put;
       %return;
    %end; 
-   %if %qsubstr(%SUPERQ(dsn),1,1)=! or %superq(dsn)=? %then %goto syntax;
    %if %superq(col)= %then %do;
       %let msgtype=ERROR;
       %put &msgtype: You must specify a column name;
