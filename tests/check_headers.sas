@@ -95,7 +95,7 @@
       length line $32767 header $32767 sig $32767 helpputs $32767 token $32767;
       length fileval parm $64 reason $200;
       length converted saw_macro in_sig saw_help saw_return 8;
-      length nparm ntag i p h 8;
+      length nparm ntag i p h rxfile 8;
       array parms $64 parms1-parms40;
       array tags $64 tags1-tags40;
       retain header sig helpputs converted saw_macro in_sig saw_help saw_return
@@ -138,8 +138,9 @@
 
          reason='';
          fileval='';
-         if prxmatch('/\@file\s+(\S+)/i', header) then
-            fileval=prxposn(prxparse('/\@file\s+(\S+)/i'),1,header);
+         rxfile=prxparse('/\@file\s+(\S+)/i');
+         if prxmatch(rxfile, header) then
+            fileval=prxposn(rxfile,1,header);
          if fileval ne "&file" then
             reason=catx('; ',reason,'@file does not match the filename');
          if not prxmatch('/\@brief\b/i', header) then
