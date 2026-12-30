@@ -1,20 +1,20 @@
+/***************************************************************************
+  endswith.sas
+  Purpose: Return variable names that end with a specified suffix.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: exist.sas
+  Help: %EndsWith(?)
+ ***************************************************************************/
 %Macro EndsWith(DSN,Suffix);
-/******************************************************************************
-   Created by Mark Jordan - http://go.sas.com/jedi
-   Last Modified: 2020-06-16
-   This macro program (fileattribs.sas) should be placed in your AUTOCALL path.
-   Dependencies on other custom macros:
-    - exist.sas
-******************************************************************************/
    %local dsid varlist rc whr lib ds MSGTYPE;
    /* Self documentation */
-   %if &DSN= %then
-      %let DSN=&SYSLAST;
    %let MSGTYPE=NOTE;
    %if %superq(DSN)=? %then
       %do;
          %put;
-         %PUT &MSGTYPE: *&SYSMACRONAME Documentation ********************************;
+         %PUT &MSGTYPE: &SYSMACRONAME macro help:;
          %put;
    %Syntax:
          %PUT &MSGTYPE- SYNTAX: %NRSTR(%endswith%(DSN,Suffix%));
@@ -30,6 +30,8 @@
 
          %return;
       %end;
+   %if &DSN= %then
+      %let DSN=&SYSLAST;
    /* Parameter Validation */
    %if &suffix= %then
       %do;

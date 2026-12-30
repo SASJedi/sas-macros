@@ -1,35 +1,27 @@
+/***************************************************************************
+  varlistpattern.sas
+  Purpose: Return variable names from a data set that match a pattern.
+  Created by Bruno Mueller; self-documentation by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %varListPattern(?)
+ ***************************************************************************/
 %macro varListPattern(dsn, pattern, varType,runType);
-/********************************************************************
-By Bruno Mueller - 2017-08
-Self-documentation and mode selection by Mark Jordan
-Get a list of variable names from a data set,
-that match a certain pattern.
-
-Placeholder for pattern
-"*", 0 - n characters
-"?", 1 character
-All other letters and numbers are used accordingly
-
-Program uses these DATA Step functions:
-OPEN, CLOSE, ATTRN, VARNAME, VARTYPE, PRXMATCH, GETOPTION
-
-Benefits:
-Can be used on any SAS data set
-No SAS code is generated - can be used in-line
-**********************************************************************/
 %local dsid prxPattern prxMatch rc nVars varname i _varType varlist ls;
 
 %let MSGTYPE=NOTE;
+%if %superq(dsn)=? %then %goto Syntax;
 %if %sysevalf( %superq(dsn) = , boolean ) = 1 %then %do;
    %let MSGTYPE=ERROR;
    %PUT &MSGTYPE:  *&sysmacroname ERROR ***************************************;
    %PUT &MSGTYPE-  You must specify a data set name;
    %goto Syntax;
 %end;
-%if %qsubstr(%SUPERQ(dsn),1,1)=! or %superq(dsn)=? 
-   %then %do;
-   %PUT &MSGTYPE:  *&SYSMACRONAME Documentation *******************************;
-%syntax: %put;
+%goto AfterHelp;
+%syntax:
+   %PUT &MSGTYPE: &SYSMACRONAME macro help:;
+   %put;
    %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&SYSMACRONAME%NRSTR(%(dsn,pattern,varType,runType%));
    %PUT &MSGTYPE-     DSN:     Data set name (Required);
    %PUT &MSGTYPE-     pattern: Pattern describing the desired names;
@@ -49,7 +41,7 @@ No SAS code is generated - can be used in-line
    %PUT &MSGTYPE-  *************************************************************;
    %PUT ;
    %RETURN;
-%end;
+%AfterHelp:
 
 /* If pattern not specified, get all variables */
 %if %sysevalf( %superq(pattern) = , boolean ) = 1 or %superq(pattern)= %str(*)  %then %do;

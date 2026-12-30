@@ -1,23 +1,30 @@
+/***************************************************************************
+  vartype.sas
+  Purpose: Return the type of a variable in a data set.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %vartype(?)
+ ***************************************************************************/
 %macro vartype(dsn,var);
-	/* Setup */
 	%local MsgType dsid varnum position;
 	%let MsgType=NOTE;
 	
 	/* Self-documentation */
-	%if %SUPERQ(dsn)= ? %then %do;
+	%if %superq(dsn)=? %then %do;
 	%Syntax:
 	   %put;
-	   %put &MsgType: &SYSMACRONAME documentation:;
+	   %put &MsgType: &SYSMACRONAME macro help:;
 	   %put &MsgType- Purpose: Check the type of a variable  in the specified dataset;
 	   %put &MsgType- Syntax: %nrstr(%%)&SYSMACRONAME(dsn,var);
 	   %put &MsgType- dsn:    Name of the dataset;
 	   %put &MsgType- var:    Name of the variable;
 	   %put ;
-	   %put &MsgType- Example: %nrstr(%%)&SYSMACRONAME(sashelp.cars,MSRP);;
+	   %put &MsgType- Example: %nrstr(%%)&SYSMACRONAME(sashelp.cars,MSRP);
 	   %put ;
 	   %put &MsgType- Use ? to print documentation to the SAS log.;
 	   %put;
-	   %if %superq(dsn) ne and %superq(var) ne %then goto exit;
 	   %return;
 	%end; 
 	

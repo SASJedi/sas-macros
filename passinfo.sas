@@ -1,8 +1,26 @@
-  /******************************************************************
-   The %PASSINFO macro prints session information to the SAS log
-   for performance analysis.  Downloaded from http://support.sas.com
-  *******************************************************************/
-%macro passinfo;
+/***************************************************************************
+  passinfo.sas
+  Purpose: Print session information to the SAS log for performance analysis.
+  Created by SAS support sample, adapted in this library
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %passinfo(?)
+ ***************************************************************************/
+%macro passinfo(help);
+  %if %superq(help)=? %then %do;
+     %put;
+     %put NOTE: &SYSMACRONAME macro help:;
+     %put NOTE- Purpose: Print session information to the SAS log for performance analysis.;
+     %put NOTE- Syntax:  %nrstr(%%)&SYSMACRONAME<(help)>;
+     %put NOTE- help: Optional. Leave blank to run the macro. Use ? for this help.;
+     %put NOTE-       Call with parentheses: %nrstr(%%)&SYSMACRONAME() or %nrstr(%%)&SYSMACRONAME(?);
+     %put NOTE-       A parameter is required so ? can be detected; %nrstr(%%)&SYSMACRONAME() matches the old no-argument call.;
+     %put NOTE- Example: %nrstr(%%)&SYSMACRONAME();
+     %put NOTE- Use ? to print this help to the SAS log.;
+     %put;
+     %return;
+  %end;
   %if ( &SYSSCP = OS ) %then /* MVS platform */
      %mvsname;
 

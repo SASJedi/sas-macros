@@ -1,19 +1,23 @@
+/***************************************************************************
+  unpackzip2.sas
+  Purpose: Unpack a ZIP file to a target path.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %unpackZIP2(?)
+ ***************************************************************************/
 %macro unpackZIP2(
     zipFileName  /* fully qualified ZIP File name */  
    ,unzipPath    /* Path to send unipped files*/
                 );
-
-  /***************************************************************************
-   Created by Mark Jordan: http://go.sas.com/jedi or Twitter @SASJedi
-   This macro program can be placed in your AUTOCALL path. 
-  ***************************************************************************/
 %local MSGTYPE rc fid fileref fnum memname big_zip big_zip_found data_zip data_zip_found zipPath;
 %global unpackZIP_RC;
 %let unpackZIP_RC=0;
 %let MSGTYPE=NOTE;
 
 %if %superq(zipFileName)=? %then %do;
-   %PUT &MSGTYPE:  *&SYSMACRONAME Documentation *******************************;
+   %PUT &MSGTYPE: &SYSMACRONAME macro help:;
 %syntax: %put;
    %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&SYSMACRONAME(zipFileName,unzipPath);
    %PUT &MSGTYPE-     *zipFileName = Fully-qualified ZIP file name, including path and extension(.zip).;   
@@ -24,8 +28,7 @@
    %let MSGTYPE=NOTE;
    %PUT &MSGTYPE-  Examples:;
    %PUT &MSGTYPE-  Unpacking s:/workshop/downloads/my.zip to s:/workshop/unzipped:;
-   %PUT &MSGTYPE-  %NRSTR(%%)&sysmacroname(s:/workshop/downloads/my.zip;
-   %PUT &MSGTYPE-                         ,s:/workshop/unzipped);
+   %PUT &MSGTYPE-  %NRSTR(%%)&sysmacroname(s:/workshop/downloads/my.zip,s:/workshop/unzipped);
    %PUT &MSGTYPE-  *************************************************************;
    %PUT ;
    %PUT NOTE:  Use %NRSTR(%%)&SYSMACRONAME%nrstr(%(?%)) for help.;
@@ -72,7 +75,6 @@
    %PUT &MSGTYPE-  Unzip path not specified. Writing unzipped filed to;
    %PUT &MSGTYPE-  %SUPERQ(unzipPath).;
    %PUT ;
-   %goto Syntax;
 %end;
 
 %let fileref=unzipTO;  

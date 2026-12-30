@@ -1,4 +1,13 @@
-﻿%macro copyfiles(srcdir, tgtdir, subdirs)/minoperator;
+/***************************************************************************
+  copyfiles.sas
+  Purpose: Copy files from one directory to another.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: copyfile.sas
+  Help: %copyfiles(?)
+ ***************************************************************************/
+%macro copyfiles(srcdir, tgtdir, subdirs)/minoperator;
 	%local nmem numfiles numdir thisext fileref msgtype;
 	%let msgtype=NOTE;
 
@@ -8,17 +17,15 @@
 %syntax:
 			%let msgtype=NOTE;
 			%put %nrstr();
-			%put &msgtype: * &SYSMACRONAME HELP *************************************;
+			%put &msgtype: &SYSMACRONAME macro help:;
 			%put %nrstr();
 			%put &msgtype- Purpose: Copies files from one directory to another.;
-			%put &msgtype- Syntax: %nrstr(%%)&SYSMACRONAME(srcdir,tgtdir<,subdirs,ext>);
+			%put &msgtype- Syntax: %nrstr(%%)&SYSMACRONAME(srcdir,tgtdir<,subdirs>);
 			%put &msgtype- srcdir:  Full path to the source directory. Required.;
 			%put &msgtype- tgtdir:  Full path to the target directory. Required.;
 			%put &msgtype-			 If the target does not exist, it will be created;
 			%put &msgtype- subdirs: Copy subdirectories too?;
 			%put &msgtype-			 (Optional - YES|NO) Default is YES;
-			%put &msgtype- ext:	  Space-delimited list of file extensions.;
-			%put &msgtype-			 (Optional) Default is to copy all files.;
 			%put %nrstr();
 			%put &MSGTYPE:	&SYSMACRONAME does not require X command permissions, but the SAS Administrator;
 			%put &MSGTYPE-	can disable the functions required for this macro using LOCKDOWN mode.;
@@ -29,8 +36,6 @@
 			%PUT &MSGTYPE-  		%NRSTR(%%)&sysmacroname(~/data/dir1,~/backups/dir1);
 			%put &MSGTYPE-  Copy everything to a backup location, ignore subdirectories:;
 			%PUT &MSGTYPE-		 %NRSTR(%%)&sysmacroname(~/data/mySourceDir,~/data/myTargetDir,NO);
-			%put &MSGTYPE-  Copy only .sas and .csv files to a backup location, include subdirectories:;
-			%PUT &MSGTYPE-  		%NRSTR(%%)&sysmacroname(~/data/mySourceDir,~/data/myTargetDir,,sas csv);
 			%PUT &MSGTYPE-  *************************************************************;
 			%put %nrstr();
 			%return;

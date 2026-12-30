@@ -1,16 +1,26 @@
+/***************************************************************************
+  renamecol.sas
+  Purpose: Rename, relabel, or reformat columns in a data set.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %renameCol(?)
+ ***************************************************************************/
 %macro renameCol(dsn,rename,label,format);
    %local lib i msgtype;
    %let msgtype=NOTE;
+   %if %superq(dsn)=? %then %goto syntax;
    %if %superq(dsn)= %then %do;
       %let msgtype=ERROR;
       %put &msgtype: You must specify a data set name;
       %put &msgtype-;
    %syntax:
-      %put &msgtype: &SYSMACRONAME macro help document:;
+      %put &msgtype: &SYSMACRONAME macro help:;
       %put &msgtype- Purpose: Renames a column or columns in a dataset.;
       %put &msgtype-;
       %put &msgtype- Syntax: %nrstr(%%)&SYSMACRONAME(dsn<,rename,label,format>);
-      %put &msgtype- dsn:    Name of the dataset to modified. (required);
+      %put &msgtype- dsn:    Name of the dataset to be modified. (required);
       %put &msgtype- You must specify at least one of these optional parameters:;
       %put &msgtype-    rename: Renaming specifications: oldname|newname;
       %put &msgtype-    label:  Label specifications: columnname|label;
@@ -38,7 +48,6 @@
       %put;
       %goto Syntax;
    %end;
-   %if %qsubstr(%SUPERQ(dsn),1,1)=! or %superq(dsn)=? %then %goto syntax;
    %if %sysfunc(exist(%superq(dsn)))=0 %then %do;
       %let msgtype=ERROR;
       %put &msgtype: &SYSMACRONAME: You must specify a valid dataset name;

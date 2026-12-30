@@ -1,15 +1,17 @@
-﻿  /***************************************************************************
-   Customized by Mark Jordan: http://sasjedi.blog or Twitter (X) @SASJedi
-   This macro program (benchmarkparse.sas) should be placed in your AUTOCALL 
-   path. It is required to suport the %benchmark macro. It extracts performance 
-	statistics from a SAS log file.
-   Derived from the %LOGPARSE() macro downloaded from http://support.sas.com
-  ***************************************************************************/
+/***************************************************************************
+  benchmarkparse.sas
+  Purpose: Extract performance statistics from a SAS log file.
+  Created by Mark Jordan; derived from %LOGPARSE downloaded from support.sas.com
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %benchmarkparse(?)
+ ***************************************************************************/
 %macro benchmarkparse(program, saslog, outds, system, pdsloc, append);
    %let MSGTYPE=NOTE;
    %if %superq(program)=? %then
       %do;
-         %put &MSGTYPE:  &SYSMACRONAME MACRO SYNTAX*********************************************;
+         %put &MSGTYPE: &SYSMACRONAME macro help:;
          %Syntax: 
 			%put ;
          %put &MSGTYPE-  SYNTAX: %nrstr(%%)&SYSMACRONAME(PROGRAM,SASLOG,OUTDS,SYSTEM,PDSLOC,APPEND=);
@@ -23,9 +25,9 @@
          %put &MSGTYPE-  ***********************************************************************;
          %put ;
          %put NOTE:  Designed to be called by the %nrstr(%%)benchmark macro. Not intended for stand-alone use.;
-         %put NOTE-  Use %nrstr(%%)&SYSMACRONAME%nrstr(%(?%) or %%)&SYSMACRONAME%nrstr(%(!HELP%)) for help.;
+         %put NOTE-  Use %nrstr(%%)&SYSMACRONAME%nrstr(%(?%)) for help.;
          %put ;
-         %GoTo exit;
+         %return;
       %end;
    %if %superq(program)=  %then
       %do;

@@ -1,18 +1,18 @@
+/***************************************************************************
+  optionreset.sas
+  Purpose: Reset modified SAS system options to their startup values.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %OptionReset(?)
+ ***************************************************************************/
 %macro OptionReset(opt)/minoperator;
-  /***************************************************************************
-   Created by Mark Jordan - http://go.sas.com/jedi
-   2012/08/12
-   This macro resets any SAS system option changed during the SAS session 
-   back to the values startup value. (Tested only on Windows)
-   To see syntax help in the SAS log, submit: 
-      %OptionReset(?) 
-   Updated 2020/02/08 - better handling of help request.
-  ***************************************************************************/
 %local where;
-%if %qsubstr(%qupcase(%superq(opt))xx,1,1) in ! ?  %then 
+%if %superq(opt)=? %then
    %do;
    %PUT ;
-   %PUT NOTE:  *&SYSMACRONAME MACRO Documentation *******************************;
+   %PUT NOTE: &SYSMACRONAME macro help:;
    %PUT NOTE-  This macro resets modified SAS system option values back to;
    %PUT NOTE-  the original startup values.;  
    %PUT ;

@@ -1,10 +1,16 @@
+/***************************************************************************
+  filedate.sas
+  Purpose: Return the date an external file was last modified.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %filedate(?)
+ ***************************************************************************/
 %macro filedate(fname,format);
-   /***************************************************************************
-    Created by Mark Jordan - http://go.sas.com/jedi
-    This macro program (filedate.sas) should be placed in your AUTOCALL path.
-   ***************************************************************************/
    %local fileref rc did n memname didc file dir FileDate type;
    %let type=NOTE;
+   %if %superq(fname)=? %then %goto syntax;
    %if %superq(fname)= %then
       %do;
          %let type=ERROR;
@@ -14,7 +20,7 @@
          %put;
 
    %syntax:
-         %PUT &TYPE:  *&SYSMACRONAME Documentation *************************************;
+         %PUT &TYPE: &SYSMACRONAME macro help:;
          %PUT &TYPE-;
          %PUT &TYPE-  Returns the date an external file was last modified;
          %PUT &TYPE-;
@@ -24,15 +30,13 @@
          %PUT &TYPE-         Default: 5.;
          %PUT;
          %PUT &TYPE-  Examples:;
-         %PUT &TYPE-  %NRSTR(%filename%(C:\temp\MyProgram.sas%));
-         %PUT &TYPE-  %NRSTR(%filename%(/home/myID/myfile.csv,date9.%));
+         %PUT &TYPE-  %NRSTR(%%)&SYSMACRONAME(C:\temp\MyProgram.sas);
+         %PUT &TYPE-  %NRSTR(%%)&SYSMACRONAME(/home/myID/myfile.csv,date9.);
          %PUT;
          %PUT &TYPE-  *************************************************************;
 
          %RETURN;
       %end;
-   %if %superq(fname)=? %then %goto syntax;
-
    %let file=%qscan(%superq(fname),-1,%str(\/));
    %if %length(&file)=%length(&fname) %then
       %let dir=.;

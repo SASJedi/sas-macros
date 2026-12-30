@@ -1,14 +1,16 @@
+/***************************************************************************
+  droplist.sas
+  Purpose: Store a delimited list of variables whose values are all missing.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %droplist(?)
+ ***************************************************************************/
 %macro droplist(dsn,listvar,delim);
-/******************************************************************************
-   Created by Mark Jordan - http://go.sas.com/jedi
-   Last Modified: 2020-06-16
-   This macro program (fileattribs.sas) should be placed in your AUTOCALL path.
-   Dependencies on other custom macros:
-    - none
-******************************************************************************/
    %local DropList DS LIB Rows;
-   %global &listvar;
    %let MSGTYPE=NOTE;
+   %if %superq(dsn)=? %then %goto syntax;
    %if %SUPERQ(dsn)= %then
       %do;
          %let MSGTYPE=ERROR;
@@ -18,12 +20,12 @@
 
    %syntax:
          %PUT;
-         %PUT &MSGTYPE:  *&SYSMACRONAME MACRO Documentation *******************************;
+         %PUT &MSGTYPE: &SYSMACRONAME macro help:;
          %PUT;
          %PUT &MSGTYPE- This macro returns a delimited list containing the names of all;
          %PUT &MSGTYPE- variables in a data with all values missing.;
          %PUT;
-         %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&sysmacroname(DSN<,delim=>);
+         %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&sysmacroname(dsn,listvar<,delim>);
          %PUT &MSGTYPE-         DSN = Data Set Name;
          %PUT &MSGTYPE-     listvar = Name of global macro variable to hold the list.;
          %PUT &MSGTYPE-       delim = (Optional) List delimiter. S for SPACE (default) C for comma.;
@@ -35,8 +37,7 @@
          %PUT;
          %return;
       %end;
-   %if %superq(dsn)=? %then
-      %goto syntax;
+   %global &listvar;
    %if %SUPERQ(listvar)= %then
       %do;
          %let MSGTYPE=ERROR;

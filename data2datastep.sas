@@ -1,9 +1,24 @@
-﻿%macro data2datastep(dsn,lib,outlib,file,obs,fmt,lbl);
+/***************************************************************************
+  data2datastep.sas
+  Purpose: Write a SAS DATA step that re-creates a data set.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %data2datastep(?)
+ ***************************************************************************/
+%macro data2datastep(dsn,lib,outlib,file,obs,fmt,lbl);
 	%local varlist fmtlist inputlist msgtype;
+	%let msgtype=NOTE;
+
+	%if %superq(dsn)=? %then
+		%do;
+			%put &msgtype: &SYSMACRONAME macro help:;
+			%goto Syntax;
+		%end;
 
 	%if %superq(obs)= %then
 		%let obs=MAX;
-	%let msgtype=NOTE;
 
 	%if %superq(dsn)= %then
 		%do;
@@ -36,7 +51,7 @@
 			%put %str( );
 			%put NOTE- Examples:;
 			%put NOTE- Create a DATA step program in my home folder named make_class.sas;
-			%put NOTE- that recreates the CLASS dataset from the SASHELP library (SASHLEP.CLASS);
+			%put NOTE- that recreates the CLASS dataset from the SASHELP library (SASHELP.CLASS);
 			%put NOTE- WORK library (WORK.CLASS), containing only 5 observations:;
 			%put %str( );
 			%put NOTE- %nrstr(%%)Data2DataStep(class,sashelp,work,~/make_class.sas,5);
@@ -48,12 +63,6 @@
 		%end;
 
 	%let dsn=%qupcase(%superq(dsn));
-
-	%if %superq(dsn)=? %then
-		%do;
-			%put &msgtype: * &SYSMACRONAME help ************************************;
-			%goto Syntax;
-		%end;
 
 	%if %superq(fmt)= %then
 		%let fmt=YES;

@@ -1,18 +1,19 @@
-%macro whereAmI(help);
-  /***************************************************************************
-   Created by Mark Jordan - http://go.sas.com/jedi
-   Last Modified: 2025-02-04
-   This macro program (whereami.sas) should be placed in your AUTOCALL path.
-   Dependencies on other custom macros:
-    - compress.sas
-    - translate.sas
+/***************************************************************************
+  whereami.sas
+  Purpose: Return the path of the currently executing SAS program.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: compress.sas, translate.sas
+  Help: %whereAmI(?)
  ***************************************************************************/
+%macro whereAmI(help);
 %local curfile curdir;
 %let MsgType=NOTE;
 %if %superq(help)=?  %then 
    %do;
       %PUT &MsgType-;
-      %PUT &MsgType:  *&SYSMACRONAME Documentation *******************************;
+      %PUT &MsgType: &SYSMACRONAME macro help:;
       %PUT &MsgType-;
 %syntax:
       %PUT &MsgType-  Returns the path to the currently executing SAS program.;

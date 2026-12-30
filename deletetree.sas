@@ -1,3 +1,12 @@
+/***************************************************************************
+  deletetree.sas
+  Purpose: Delete a directory, including all files and subdirectories.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: findfiles.sas, translate.sas, exist.sas, fileattribs.sas
+  Help: %deletetree(?)
+ ***************************************************************************/
 %macro deletetree(dir);
 	%local msgtype;
 	%let msgtype=NOTE;
@@ -8,7 +17,7 @@
 %syntax:
 			%let msgtype=NOTE;
 			%put %nrstr();
-			%put &msgtype: * &SYSMACRONAME HELP *************************************;
+			%put &msgtype: &SYSMACRONAME macro help:;
 			%put %nrstr();
 			%put &msgtype- Purpose: Deletes a directory, including all files and subdirectories.;
 			%put &msgtype- Syntax: %nrstr(%%)&SYSMACRONAME(dir);

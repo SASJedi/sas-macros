@@ -1,6 +1,16 @@
+/***************************************************************************
+  compress.sas
+  Purpose: Return a character string with specified characters removed. Result is not quoted.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %compress(?)
+ ***************************************************************************/
 %macro compress(source,chars,mod);
 %local MsgType;
 %let MsgType=NOTE;
+%if %superq(source)=? %then %goto Syntax;
 %if %superq(source)= %then %do; 
    %let MsgType=ERROR;
    %put;
@@ -9,10 +19,10 @@
    %put;
    %goto Syntax; 
 %end;
-%if %SUPERQ(source)= ? %then %do;
+%goto AfterHelp;
 %Syntax:
    %put;
-   %put &MsgType: &SYSMACRONAME documentation:;
+   %put &MsgType: &SYSMACRONAME macro help:;
    %put &MsgType- Purpose: Returns a character string with specified ;
    %put &MsgType-          characters removed from the original string.;
    %put &MsgType-          The resulting text is not quoted.;
@@ -30,7 +40,7 @@
    %put &MsgType- Use ? to print documentation to the SAS log.;
    %put;
    %return;
-%end; 
+%AfterHelp:
 	%if %superq(chars)= and %superq(mod)= %then %let chars=%str( );
 	%sysfunc(compress(%superq(source),%superq(chars),%superq(mod)))
 %mend compress;

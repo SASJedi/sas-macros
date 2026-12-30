@@ -1,16 +1,25 @@
+/***************************************************************************
+  filemove.sas
+  Purpose: Move a file from one directory to another.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %fileMove(?)
+ ***************************************************************************/
 %macro fileMove(fileName, sourcePath, targetPath,newFileName);
 %local MsgType;
 %let MsgType=NOTE;
-%if %SUPERQ(fileName)= ? %then %do;
+%if %superq(fileName)=? %then %do;
 %Syntax:
    %put;
-   %put &MsgType: &SYSMACRONAME documentation:;
+   %put &MsgType: &SYSMACRONAME macro help:;
    %put &MsgType- Purpose: Move a file from one directory to another;
    %put &MsgType- Syntax: %nrstr(%%)&SYSMACRONAME(fileName, sourcePath,targetPath<,newFileName>);
-   %put &MsgType- fileName:    Name of the file to be copied;
+   %put &MsgType- fileName:    Name of the file to be moved;
    %put &MsgType- sourcePath:  path where the source file is located;
    %put &MsgType- targetPath:  path to which the file will be moved;
-   %put &MsgType- newFileName: OPTIONAL: New name for the copied file;
+   %put &MsgType- newFileName: OPTIONAL: New name for the moved file;
    %put ;
    %put &MsgType- Examples:;
    %put &MsgType- %nrstr(%%)&SYSMACRONAME(abc.txt,c:\temp\source,c:\temp\target);

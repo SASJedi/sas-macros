@@ -1,11 +1,16 @@
+/***************************************************************************
+  tranwrd.sas
+  Purpose: Replace a character string in text, wrapping the SAS TRANWRD function.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %tranwrd(?)
+ ***************************************************************************/
 %macro tranwrd(text,from,to);
-  /***************************************************************************
-   Created by Mark Jordan - http://go.sas.com/jedi
-   Save the macro source code file (translate.sas) in the AUTOCALL path. 
-  ***************************************************************************/
    %let MsgType=NOTE;
    %if %superq(text)=? %then %do;
-         %PUT &MSGTYPE:  &SYSMACRONAME MACRO &MSGTYPE ********************************;
+         %PUT &MSGTYPE: &SYSMACRONAME macro help:;
    %Syntax:
          %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&sysmacroname%str(%(text,from,to%));
          %PUT &MSGTYPE-     text=Text to be processed; 
@@ -20,7 +25,6 @@
          %PUT &MSGTYPE-  *************************************************************;
          %RETURN;
    %end;
-   %if %superq(text)=? %then %goto syntax;
    /* Produce the translated text*/
    %qsysfunc(tranwrd(%superq(text),%superq(from),%superq(to)))
 %mend;

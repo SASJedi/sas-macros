@@ -1,28 +1,27 @@
-﻿%macro FixSASProgramFiles(dir,findme,fixme,inencoding,outencoding)/minoperator;
-%local type i;
-  /***************************************************************************
-   Created by Mark Jordan - http://go.sas.com/jedi
-   Last Modified: 2020-06-03
-   This macro program (findfiles.sas) should be placed in your AUTOCALL dir.
-   Dependencies on other custom macros:
-    - exist.sas
-    - fileattribs.sas
-    - findfiles.sas
-    - translate.sas
+/***************************************************************************
+  fixsasprogramfiles.sas
+  Purpose: Find and replace text in SAS program files in a folder tree.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: exist.sas, fileattribs.sas, findfiles.sas, translate.sas
+  Help: %FixSASProgramFiles(?)
  ***************************************************************************/
+%macro FixSASProgramFiles(dir,findme,fixme,inencoding,outencoding)/minoperator;
+%local type i;
 %let type=NOTE;
-%if %qsubstr(%superq(dir),1,1) in ! ?  %then 
+%if %superq(dir)=? %then
    %do;
       %let type=NOTE;
 %syntax:
       %PUT ;
-      %PUT &TYPE:  *&SYSMACRONAME Documentation *******************************;
+      %PUT &TYPE: &SYSMACRONAME macro help:;
       %PUT &TYPE-;  
       %PUT &TYPE-  For SAS program files within an folder and all sub folders,;
       %PUT &TYPE-  finds existing text you specify (findme) and replaces it ;
       %PUT &TYPE-  with alternate text you specify (fixme).;
       %PUT &TYPE-;
-      %PUT &TYPE-  SYNTAX: %NRSTR(%%FindFiles%(dir,findme,fixme,<inencoding>%));
+      %PUT &TYPE-  SYNTAX: %NRSTR(%%)&SYSMACRONAME(dir,findme,fixme<,inencoding,outencoding>);
       %PUT &TYPE-    dir        =fully qualified starting directory dir;
       %PUT &TYPE-    findme     =the text string you wish to find in SAS program files;
       %PUT &TYPE-    fixme      =the text to insert in place of the existing text.;
@@ -30,7 +29,7 @@
       %PUT &TYPE-    outencoding=(optional) encoding of the output file.;
       %PUT ;
       %PUT &TYPE-  Example: ;
-      %PUT &TYPE-  %NRSTR(%%FindFiles%(c:\temp,bad text,good text,WLATIN1,UTF-8));
+      %PUT &TYPE-  %NRSTR(%%)&SYSMACRONAME(c:\temp,bad text,good text,WLATIN1,UTF-8);
       %PUT ;
       %PUT &TYPE-  *************************************************************;
       %PUT ;

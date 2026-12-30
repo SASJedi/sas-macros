@@ -1,5 +1,13 @@
+/***************************************************************************
+  makeformat.sas
+  Purpose: Create a SAS format from a SAS data set.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %makeformat(?)
+ ***************************************************************************/
 %macro makeformat(formatName,fromDataSet,start,end,label,report);
-	/* Self-documentation and robust parameter validation added  2023-09-14 by Mark Jordan */
 	/* Setup */
 	%local MsgType fmtType foundStart typeStart foundLabel typeLabel foundEnd typeEnd;
 	%let MsgType=NOTE;
@@ -9,8 +17,8 @@
 		%do;
 %Syntax:
 			%put;
-			%put &MsgType: &SYSMACRONAME documentation:;
-			%put &MsgType- Purpose: Created a SAS format from a SAS dataset. ;
+			%put &MsgType: &SYSMACRONAME macro help:;
+			%put &MsgType- Purpose: Create a SAS format from a SAS dataset. ;
 			%put &MsgType- %nrstr(This macro utility generates SAS code, so cannot be used in-line with other code.);
 			%put &MsgType-;
 			%put &MsgType- Syntax: %nrstr(%%)&SYSMACRONAME(formatName,fromDataSet,start<,end>,label<,report>);

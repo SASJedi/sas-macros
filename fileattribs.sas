@@ -1,13 +1,16 @@
+/***************************************************************************
+  fileattribs.sas
+  Purpose: Return attributes of an external file or directory.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: translate.sas
+  Help: %fileattribs(?)
+ ***************************************************************************/
 %macro fileattribs(filename)/minoperator;
-   /******************************************************************************
-     Created by Mark Jordan - http://go.sas.com/jedi
-     Last Modified: 2020-06-8
-     This macro program (fileattribs.sas) should be placed in your AUTOCALL path.
-     Dependencies on other custom macros:
-      - translate.sas
-   ******************************************************************************/
    %local rc did fid fidc type thisfile response;
    %let type=NOTE;
+   %if %superq(filename)=? %then %goto Syntax;
    %if %superq(filename)= %then
       %do;
          %let type=ERROR;
@@ -16,7 +19,7 @@
          %nrstr(ERROR)
    %syntax:
          %PUT;
-         %PUT &TYPE:  *&SYSMACRONAME Documentation *******************************;
+         %PUT &TYPE: &SYSMACRONAME macro help:;
          %PUT &TYPE-  SYNTAX: %NRSTR(%fileattribs%(filename%));
          %PUT &TYPE-     filename=fully qualified filename;
          %PUT &TYPE-     Use ? for syntax help;
@@ -38,8 +41,6 @@
 
          %RETURN;
       %end;
-   %if %superq(filename)=? %then %goto Syntax;
-
    %let filename=%translate(%superq(filename),/,\);
    %let rc=%sysfunc(filename(thisfile,&filename));
    %if &rc = 0 %then

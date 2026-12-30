@@ -1,26 +1,28 @@
-﻿%macro BenchmarkReport(dsn,FileName1,FileName2,TimesToRun,Details);
-  /***************************************************************************
-   Created by Mark Jordan: http://go.sas.com/jedi or Twitter @SASJedi
-   This macro program (benchmarkreport.sas) should be placed in your AUTOCALL 
-   path. It is required to suport the %benchmark macro. It is not designed
-   to be called by itself, so has minimal parameter checking and error
-   message capability.
-  ***************************************************************************/
+/***************************************************************************
+  benchmarkreport.sas
+  Purpose: Report benchmark results produced by %benchmarkparse.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: none
+  Help: %BenchmarkReport(?)
+ ***************************************************************************/
+%macro BenchmarkReport(dsn,FileName1,FileName2,TimesToRun,Details);
    %let MSGTYPE=NOTE;
    %if %superq(dsn)=? %then
       %do;
-         %PUT &MSGTYPE:  *BenchmarkReport MACRO Documentation *******************************;
-         %PUT &MSGTYPE-  %NRSTR(SYNTAX: %%BenchmarkReport%(dsn,FileName1,FileNam2,TimesToRun%));
+         %PUT &MSGTYPE: &SYSMACRONAME macro help:;
+         %PUT &MSGTYPE-  SYNTAX: %NRSTR(%%)&SYSMACRONAME(dsn,FileName1,FileName2,TimesToRun<,Details>);
          %PUT &MSGTYPE-     DSN=Name of the data set produced by the benchmarkparse macro;
-         %PUT &MSGTYPE-         Default: work.;
+         %PUT &MSGTYPE-         Default: work.logparse_data;
          %PUT &MSGTYPE-         Example: work.MyData;
          %PUT &MSGTYPE-     FileName1=First program file name;
          %PUT &MSGTYPE-         Example: MyProgram1;
          %PUT &MSGTYPE-     FileName2=Second program file name;
          %PUT &MSGTYPE-         Example: MyProgram2;
-         %PUT &MSGTYPE-     TimesRun=Number of times the original program was run (integers only);
+         %PUT &MSGTYPE-     TimesToRun=Number of times the original program was run (integers only);
          %PUT &MSGTYPE-         Default: 5;
-         %PUT &MSGTYPE-     Detals=Include detailed data report (Y or N);
+         %PUT &MSGTYPE-     Details=Include detailed data report (Y or N);
          %PUT &MSGTYPE-         Default: N;
          %PUT;
          %PUT &MSGTYPE-  Example:;
@@ -36,7 +38,6 @@
          %PUT ;
          %RETURN;
       %end;
-   %if %qsubstr(%SUPERQ(dsn),1,1)=! or %superq(dsn)=? %then goto Syntax;
    %if %SUPERQ(DSN)= %then
       %do;
          %let DSN=work.logparse_data;

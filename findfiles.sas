@@ -1,19 +1,19 @@
-%macro findfiles(dir,ext,dsn,sub) / minoperator;
-  /***************************************************************************
-   Created by Mark Jordan - http://go.sas.com/jedi
-   Last Modified: 2020-06-03
-   This macro program (findfiles.sas) should be placed in your AUTOCALL path.
-   Dependencies on other custom macros:
-    - exist.sas
-    - fileattribs.sas
-    - translate.sas
+/***************************************************************************
+  findfiles.sas
+  Purpose: List files in a directory, optionally writing them to a data set.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: exist.sas, fileattribs.sas, translate.sas
+  Help: %findfiles(?)
  ***************************************************************************/
+%macro findfiles(dir,ext,dsn,sub) / minoperator;
 %local fileref rc did i n memname didc cmd nummem rootdirlen;
 %let MsgType=NOTE;
 %if %superq(dir)=?  %then 
    %do;
       %PUT ;
-      %PUT &MsgType:  *&SYSMACRONAME Documentation *******************************;
+      %PUT &MsgType: &SYSMACRONAME macro help:;
       %PUT &MsgType-;
 %syntax:
       %PUT &MsgType-  Produces a list of files with a specified extension in the log;

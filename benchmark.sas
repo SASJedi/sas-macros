@@ -1,22 +1,23 @@
-﻿%macro Benchmark(ProgramFile1,ProgramFile2,TimesToRun,Details);
-  /***************************************************************************
-   Created by Mark Jordan: http://go.sas.com/jedi or Twitter @SASJedi
-   This macro program (benchmark.sas) should be placed in your AUTOCALL path, 
-   along with the supporting macro programs:
-   1. benchmarkreport.sas
-   2. logparse.sas
-   3. passinfo.sas 
-  ***************************************************************************/
+/***************************************************************************
+  benchmark.sas
+  Purpose: Compare elapsed time, CPU time, and memory for two SAS programs.
+  Created by Mark Jordan
+  Last Modified: 2026-12-30
+  AUTOCALL: yes
+  Dependencies: benchmarkreport.sas, benchmarkparse.sas, passinfo.sas
+  Help: %Benchmark(?)
+ ***************************************************************************/
+%macro Benchmark(ProgramFile1,ProgramFile2,TimesToRun,Details);
 %let MSGTYPE=NOTE;
 %if %superq(ProgramFile1)=? %then %do;
-   %PUT &MSGTYPE:  *&SYSMACRONAME Documentation *******************************;
+   %PUT &MSGTYPE: &SYSMACRONAME macro help:;
 %syntax: %put;
    %PUT &MSGTYPE-  SYNTAX: %NRSTR(%benchmark%(ProgramFile1,ProgramFile2,TimesToRun,Details%));
    %PUT &MSGTYPE-     ProgramFile1=Fully qualified filename of first program;
    %PUT &MSGTYPE-     ProgramFile2=Fully qualified filename of second program;
    %PUT &MSGTYPE-     TimesToRun=number of times to run program (integers only);
    %PUT &MSGTYPE-         Default: 5;
-   %PUT &MSGTYPE-     Detals=Include detailed data report (Y or N);
+   %PUT &MSGTYPE-     Details=Include detailed data report (Y or N);
    %PUT &MSGTYPE-         Default: N;
    %PUT ;
    %PUT &MSGTYPE-  Example:;
@@ -64,7 +65,7 @@ data _null_;
    file "&TempPath\test1.sas";
    if _n_=1 then do;
       PUT "OPTIONS FULLSTIMER NOMPRINT NOSOURCE NOMLOGIC NOSYMBOLGEN SPOOL;";
-      PUT '%PASSINFO';
+      PUT '%PASSINFO()';
    end;
    input;
    put _infile_;
@@ -74,7 +75,7 @@ data _null_;
    file "&TempPath\test2.sas";
    if _n_=1 then do;
       PUT "OPTIONS FULLSTIMER NOMPRINT NOSOURCE NOMLOGIC NOSYMBOLGEN SPOOL;";
-      PUT '%PASSINFO';
+      PUT '%PASSINFO()';
    end;
    input;
    put _infile_;
@@ -102,17 +103,29 @@ options xwait;
 
 %BenchmarkReport(work.logparse_data,%qscan(%SUPERQ(ProgramFile1),-1,%str(/\)),%qscan(%SUPERQ(ProgramFile2),-1,%str(/\)),%SUPERQ(TimesToRun))
 %mend BenchMark;
-/******************************************************************
-*
-* The %PASSINFO macro prints session information to the SAS log
-* for performance analysis.
-* 
-* See the README file for instructions.
-*
-*******************************************************************/
 
-
-%macro passinfo;
+/***************************************************************************
+  passinfo (defined in benchmark.sas)
+  Purpose: Print session information to the SAS log for performance analysis.
+  Created by SAS support sample, adapted in this library
+  Last Modified: 2026-12-30
+  AUTOCALL: compiled with benchmark.sas
+  Dependencies: none
+  Help: %passinfo(?)
+ ***************************************************************************/
+%macro passinfo(help);
+  %if %superq(help)=? %then %do;
+     %put;
+     %put NOTE: &SYSMACRONAME macro help:;
+     %put NOTE- Purpose: Print session information to the SAS log for performance analysis.;
+     %put NOTE- Syntax:  %nrstr(%%)&SYSMACRONAME<(help)>;
+     %put NOTE- help: Optional. Leave blank to run the macro. Use ? for this help.;
+     %put NOTE-       Call with parentheses: %nrstr(%%)&SYSMACRONAME() or %nrstr(%%)&SYSMACRONAME(?);
+     %put NOTE- Example: %nrstr(%%)&SYSMACRONAME();
+     %put NOTE- Use ? to print this help to the SAS log.;
+     %put;
+     %return;
+  %end;
   %if ( &SYSSCP = OS ) %then /* MVS platform */
      %mvsname;
 options VARINITCHK=NOTE;
