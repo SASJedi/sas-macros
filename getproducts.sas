@@ -1,12 +1,17 @@
-/***************************************************************************
-  getproducts.sas
-  Purpose: Create a data set of licensed SAS product information.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %getProducts(?)
- ***************************************************************************/
+/**
+  @file getproducts.sas
+  @brief Creates a data set of licensed SAS product information.
+  @details Runs PROC SETINIT and parses the product list into the output data set.
+
+      %getProducts(work.sas_products)
+
+  @param [in] dsn Name of the data set to create. Required.
+
+  @note Call %getProducts(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro getProducts(dsn);
 %local MsgType;
 %let MsgType=NOTE;

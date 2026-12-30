@@ -1,12 +1,24 @@
-/***************************************************************************
-  compress.sas
-  Purpose: Return a character string with specified characters removed. Result is not quoted.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %compress(?)
- ***************************************************************************/
+/**
+  @file compress.sas
+  @brief Returns a character string with specified characters removed.
+  @details Wraps the SAS COMPRESS function. The result is not quoted.
+  See the SAS documentation for COMPRESS modifiers.
+
+      %put %compress(a1b2c3d4,,ka);
+
+  returns abcd.
+
+  @param [in] source Source text to process. Required.
+  @param [in] chars Characters to remove. Optional. Default: blank.
+  @param [in] mod COMPRESS modifier characters. Optional.
+
+  @return Unquoted text after the specified characters are removed.
+
+  @note Call %compress(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro compress(source,chars,mod);
 %local MsgType;
 %let MsgType=NOTE;

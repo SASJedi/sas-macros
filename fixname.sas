@@ -1,12 +1,21 @@
-/***************************************************************************
-  fixname.sas
-  Purpose: Create a valid SAS name from an input text string.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %fixname(?)
- ***************************************************************************/
+/**
+  @file fixname.sas
+  @brief Creates a valid SAS name from an input text string.
+  @details Spaces become underscores, invalid characters are removed, a
+  leading digit is prefixed with an underscore, and the result is truncated
+  to 32 characters.
+
+      %put %fixname(1 bad table name!);
+
+  @param [in] badname Text to convert. Required.
+
+  @return A valid SAS name.
+
+  @note Call %fixname(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro fixname(badname);
 %local MsgType;
 %let MsgType=NOTE;

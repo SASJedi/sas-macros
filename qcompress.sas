@@ -1,12 +1,24 @@
-/***************************************************************************
-  qcompress.sas
-  Purpose: Return a macro-quoted character string with specified characters removed.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %qcompress(?)
- ***************************************************************************/
+/**
+  @file qcompress.sas
+  @brief Returns a macro-quoted character string with specified characters removed.
+  @details Wraps the SAS COMPRESS function and macro-quotes the result.
+  See the SAS documentation for COMPRESS modifiers.
+
+      %put %qcompress(a1b2c3d4,,kd);
+
+  returns 1234.
+
+  @param [in] source Source text to process. Required.
+  @param [in] chars Characters to remove. Optional. Default: blank.
+  @param [in] mod COMPRESS modifier characters. Optional.
+
+  @return Macro-quoted text after the specified characters are removed.
+
+  @note Call %qcompress(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro qcompress(source,chars,mod);
 %local MsgType;
 %let MsgType=NOTE;

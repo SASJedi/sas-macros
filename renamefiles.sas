@@ -32,12 +32,12 @@
       %PUT ;
       %PUT &MSGTYPE-  Example: ;
       %PUT &MSGTYPE-  Rename all .sas filenames starting with "crs0" to start with "cr0" instead:;
-      %PUT &MSGTYPE-  starting in S:\workshop and including all subdirectories:;
-      %PUT &MSGTYPE-  %NRSTR(%%)%superq(sysmacroname)(s:\workshop,s/(^crs0)(\w*\.\w*)/cr0$2/,sas,Y,E);
+      %PUT &MSGTYPE-  starting in ~/workshop and including all subdirectories:;
+      %PUT &MSGTYPE-  %NRSTR(%%)%superq(sysmacroname)(~/workshop,s/(^crs0)(\w*\.\w*)/cr0$2/,sas,Y,E);
       %PUT ;
       %PUT &MSGTYPE-  Test renaming files beginning with "abc" to begin with "XYZ" instead;
       %PUT &MSGTYPE-  disregard extension. Do not include files in subdirectories:;
-      %PUT &MSGTYPE-  %NRSTR(%%)%superq(sysmacroname)(\\server\folder\,s/(^abc)(\w*\.sas)/XYZ$2/);
+      %PUT &MSGTYPE-  %NRSTR(%%)%superq(sysmacroname)(//server/folder/,s/(^abc)(\w*\.sas)/XYZ$2/);
       %PUT ;
       %PUT &MSGTYPE- Notes: ******************************************************;
       %PUT &MSGTYPE- Test your regular expressions at http://regex101.com;

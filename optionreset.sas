@@ -1,12 +1,20 @@
-/***************************************************************************
-  optionreset.sas
-  Purpose: Reset modified SAS system options to their startup values.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %OptionReset(?)
- ***************************************************************************/
+/**
+  @file optionreset.sas
+  @brief Resets modified SAS system options to their startup values.
+  @details If opt is blank, every option whose current value differs from
+  the startup value is reset.
+
+      %OptionReset(LINESIZE)
+      %OptionReset()
+
+  @param [in] opt System option name to reset. Optional. Blank resets all
+  modified options. Pass ? for help.
+
+  @note Call %OptionReset(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro OptionReset(opt)/minoperator;
 %local where;
 %if %superq(opt)=? %then

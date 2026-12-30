@@ -1,12 +1,21 @@
-/***************************************************************************
-  removemetadata.sas
-  Purpose: Remove formats, informats, and/or labels from a data set.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %removeMetadata(?)
- ***************************************************************************/
+/**
+  @file removemetadata.sas
+  @brief Removes formats, informats, and/or labels from a data set.
+  @details attribs is a combination of F, I, and L.
+
+      %removeMetadata(work.cars)
+      %removeMetadata(work.cars,LI)
+      %removeMetadata(work.cars,L)
+
+  @param [in] dsn Data set to modify. Required.
+  @param [in] attribs Attributes to remove. Optional. Default: FIL.
+  F=formats, I=informats, L=labels.
+
+  @note Call %removeMetadata(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro removeMetadata(dsn,attribs);
    %let MSGTYPE=NOTE;
    %if %superq(dsn)=? %then %goto Syntax;

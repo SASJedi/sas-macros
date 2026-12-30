@@ -1,12 +1,20 @@
-/***************************************************************************
-  vartype.sas
-  Purpose: Return the type of a variable in a data set.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %vartype(?)
- ***************************************************************************/
+/**
+  @file vartype.sas
+  @brief Returns the type of a variable in a data set.
+  @details Returns N for numeric and C for character.
+
+      %put %vartype(sashelp.cars,MSRP);
+
+  @param [in] dsn Name of the data set. Required.
+  @param [in] var Name of the variable. Required.
+
+  @return N or C.
+
+  @note Call %vartype(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro vartype(dsn,var);
 	%local MsgType dsid varnum position;
 	%let MsgType=NOTE;

@@ -22,8 +22,8 @@
    %put &MsgType- newFileName: OPTIONAL: New name for the moved file;
    %put ;
    %put &MsgType- Examples:;
-   %put &MsgType- %nrstr(%%)&SYSMACRONAME(abc.txt,c:\temp\source,c:\temp\target);
-   %put &MsgType- %nrstr(%%)&SYSMACRONAME(old.csv,c:\temp\source,c:\temp\target,new.csv);
+   %put &MsgType- %nrstr(%%)&SYSMACRONAME(abc.txt,~/temp/source,~/temp/target);
+   %put &MsgType- %nrstr(%%)&SYSMACRONAME(old.csv,~/temp/source,~/temp/target,new.csv);
    %put ;
    %put &MsgType- Use ? to print documentation to the SAS log.;
    %put;

@@ -1,12 +1,19 @@
-/***************************************************************************
-  dsnlist.sas
-  Purpose: Create global macro variables DSN1-DSNn and N for data sets in a library.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %dsnlist(?)
- ***************************************************************************/
+/**
+  @file dsnlist.sas
+  @brief Creates global macro variables DSN1-DSNn and N for data sets in a library.
+  @details N is the number of data sets found.
+
+      %dsnlist(sashelp)
+
+  @param [in] lib Libref whose member names are stored in DSN1-DSNn. Required.
+
+  @return Sets global macro variables DSN1-DSNn and N.
+
+  @note Call %dsnlist(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro dsnlist(lib);
    %local MSGTYPE;
    %let MSGTYPE=NOTE;

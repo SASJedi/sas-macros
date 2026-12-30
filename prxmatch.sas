@@ -1,12 +1,21 @@
-/***************************************************************************
-  prxmatch.sas
-  Purpose: Test a string for a Perl regular expression match.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %prxmatch(?)
- ***************************************************************************/
+/**
+  @file prxmatch.sas
+  @brief Tests a string for a Perl regular expression match.
+  @details Returns 0 when there is no match, or the starting character
+  position when there is a match.
+
+      %put %prxmatch(/\d\d\d/,abc123);
+
+  @param [in] regex Perl regular expression. Required.
+  @param [in] string Text to search. Required.
+
+  @return 0 if there is no match, otherwise the starting position of the match.
+
+  @note Call %prxmatch(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro prxmatch(regex, /*The regular expression*/
                 string /*The string to test*/);
 %let msgtype=NOTE;

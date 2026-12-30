@@ -1,12 +1,18 @@
-/***************************************************************************
-  passinfo.sas
-  Purpose: Print session information to the SAS log for performance analysis.
-  Created by SAS support sample, adapted in this library
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %passinfo(?)
- ***************************************************************************/
+/**
+  @file passinfo.sas
+  @brief Prints session information to the SAS log for performance analysis.
+  @details Adapted from a SAS support sample. Call with parentheses.
+  %passinfo() runs the same session report as the old no-argument call.
+
+      %passinfo()
+
+  @param [in] help Optional. Leave blank to run the macro. Pass ? for help.
+
+  @note Call %passinfo(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro passinfo(help);
   %if %superq(help)=? %then %do;
      %put;

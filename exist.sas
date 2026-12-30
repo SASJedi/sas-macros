@@ -1,12 +1,23 @@
-/***************************************************************************
-  exist.sas
-  Purpose: Return 1 if a library member exists, 0 if not, or . on error.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %exist(?)
- ***************************************************************************/
+/**
+  @file exist.sas
+  @brief Returns 1 if a library member exists, 0 if not, or . on error.
+  @details Checks a data set or another library member type.
+
+      %put %exist(sashelp.cars);
+      %put %exist(sashelp.vmacro,VIEW);
+      %put %exist(work.sasmacr,CATALOG);
+
+  @param [in] memname Name of the data set or other library member. Required.
+  @param [in] memtype Member type: DATA, CATALOG, ITEMSTOR, MDDB, or VIEW.
+  Optional. Default: DATA.
+
+  @return 1 if the member exists, 0 if it does not, or . on error.
+
+  @note Call %exist(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro exist(memname,memtype)/minoperator mindelimiter='|';
 	%local MsgType dsid memtypenum position;
 	%let MsgType=NOTE;

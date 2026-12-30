@@ -1,12 +1,18 @@
-/***************************************************************************
-  charcollength.sas
-  Purpose: Shorten a character column to fit the largest actual value.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %charColLength(?)
- ***************************************************************************/
+/**
+  @file charcollength.sas
+  @brief Shortens a character column to fit the largest actual value.
+  @details Generates PROC SQL code, so it cannot be used in-line.
+
+      %charColLength(work.class,name)
+
+  @param [in] dsn Name of the data set. Required.
+  @param [in] col Name of the character column to shorten. Required.
+
+  @note Call %charColLength(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro charColLength(dsn, col);
    %local length msgtype;
    %let msgtype=NOTE;

@@ -27,8 +27,8 @@
    %PUT ;
    %let MSGTYPE=NOTE;
    %PUT &MSGTYPE-  Examples:;
-   %PUT &MSGTYPE-  Unpacking s:/workshop/downloads/my.zip to s:/workshop/unzipped:;
-   %PUT &MSGTYPE-  %NRSTR(%%)&sysmacroname(s:/workshop/downloads/my.zip,s:/workshop/unzipped);
+   %PUT &MSGTYPE-  Unpacking ~/workshop/downloads/my.zip to ~/workshop/unzipped:;
+   %PUT &MSGTYPE-  %NRSTR(%%)&sysmacroname(~/workshop/downloads/my.zip,~/workshop/unzipped);
    %PUT &MSGTYPE-  *************************************************************;
    %PUT ;
    %PUT NOTE:  Use %NRSTR(%%)&SYSMACRONAME%nrstr(%(?%)) for help.;

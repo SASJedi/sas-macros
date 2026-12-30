@@ -26,9 +26,9 @@
       %PUT &MsgType-     sub=look in subfolders? (Y|N default is Y);
       %PUT ;
       %PUT &MsgType-  Example: ;
-      %PUT &MsgType-  %NRSTR(%%FindFiles%(c:\temp, csv%));
-      %PUT &MsgType-  %NRSTR(%%FindFiles%(\\server\folder\, xls xlsx xlsm, work.myfiles%));
-      %PUT &MsgType-  %NRSTR(%%FindFiles%(s:/workshop,sas,work.pgm_files,N%));
+      %PUT &MsgType-  %NRSTR(%%FindFiles%(~/temp, csv%));
+      %PUT &MsgType-  %NRSTR(%%FindFiles%(//server/folder/, xls xlsx xlsm, work.myfiles%));
+      %PUT &MsgType-  %NRSTR(%%FindFiles%(~/workshop,sas,work.pgm_files,N%));
       %PUT ;
       %PUT &MsgType-  *************************************************************;
       %PUT ;

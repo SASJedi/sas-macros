@@ -7,6 +7,11 @@
 
   Each call is wrapped as %let _hq_out=%name(?); so any text or code the
   help path emits is captured in _hq_out instead of being executed.
+
+  A help log also fails if it contains a drive-letter path such as c:\ or
+  s:/, a UNC path, or a backslash path with two or more segments of at
+  least two characters, such as temp\test.csv. Regex escapes such as
+  \d\d\d, \w+, and \. are allowed.
  ***************************************************************************/
 
 %macro helpcheck(macro, call);
@@ -30,7 +35,7 @@
    data _null_;
       infile _hqlog end=eof truncover;
       length line $512 hq_out $32767;
-      retain saw_help 0 saw_error 0 saw_warn 0 saw_code 0;
+      retain saw_help 0 saw_error 0 saw_warn 0 saw_code 0 saw_path 0;
       input line $char512.;
       up = upcase(line);
       if index(up, 'MACRO HELP') or index(up, 'SYNTAX') then saw_help=1;
@@ -40,14 +45,20 @@
           index(up, 'UNRESOLVED')) then saw_warn=1;
       if index(up, 'OPTIONS LS=100') or index(up, 'VARINITCHK=') or
          index(up, 'UNAME -N') or index(up, 'PASS HEADER BEGIN') then saw_code=1;
+      /* Drive-letter paths such as c:\ or s:/, and UNC paths such as \\server. */
+      if prxmatch('/(^|[^A-Za-z0-9_])[A-Za-z]:[\\\/]/', line) then saw_path=1;
+      if prxmatch('/\\\\[A-Za-z0-9_.-]/', line) then saw_path=1;
+      /* Backslash path: two or more segments, each at least 2 characters.
+         Regex escapes such as \d\d\d, \w+, and \. do not match. */
+      if prxmatch('/[A-Za-z0-9_.-]{2,}(\\[A-Za-z0-9_.-]{2,})+/', line) then saw_path=1;
       if eof then do;
          hq_out = symget('_hq_out');
          if strip(hq_out) ne '' then saw_code=1;
-         if saw_help and not saw_error and not saw_warn and not saw_code then
+         if saw_help and not saw_error and not saw_warn and not saw_code and not saw_path then
             put "NOTE: PASS &macro";
          else
             put "ERROR: FAIL &macro help=" saw_help " error=" saw_error
-                " warn=" saw_warn " code=" saw_code " out=" hq_out;
+                " warn=" saw_warn " code=" saw_code " path=" saw_path " out=" hq_out;
       end;
    run;
 

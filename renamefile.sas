@@ -1,12 +1,19 @@
-/***************************************************************************
-  renamefile.sas
-  Purpose: Rename a file in a directory.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %renameFile(?)
- ***************************************************************************/
+/**
+  @file renamefile.sas
+  @brief Renames a file in a directory.
+  @details Uses the operating system RENAME command through SYSEXEC.
+
+      %renameFile(~/temp,myfile.txt,yourfile.txt)
+
+  @param [in] dir Fully qualified directory path. Required.
+  @param [in] oldname Current file name. Required.
+  @param [in] newname New file name. Required.
+
+  @note Call %renameFile(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro renameFile(dir,oldname, newname);
  %local command rc slash;
    %let MSGTYPE=NOTE;
@@ -30,7 +37,7 @@
          %PUT &MSGTYPE-     newname = file new name;
          %PUT;
          %PUT &MSGTYPE-  Example:;
-         %PUT &MSGTYPE-  %NRSTR(%%)%superq(sysmacroname)(c:\temp,myfile.txt,yourfile.txt);
+         %PUT &MSGTYPE-  %NRSTR(%%)%superq(sysmacroname)(~/temp,myfile.txt,yourfile.txt);
          %PUT;
          %PUT &MSGTYPE- *************************************************************;
          %PUT;
