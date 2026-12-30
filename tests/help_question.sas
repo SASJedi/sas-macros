@@ -7,6 +7,10 @@
 
   Each call is wrapped as %let _hq_out=%name(?); so any text or code the
   help path emits is captured in _hq_out instead of being executed.
+
+  A help log also fails if it contains a drive-letter path such as c:\ or
+  s:/, a UNC path, or a backslash used as a path delimiter. Regex escapes
+  such as \d, \w, and \. are allowed.
  ***************************************************************************/
 
 %macro helpcheck(macro, call);
@@ -29,8 +33,8 @@
 
    data _null_;
       infile _hqlog end=eof truncover;
-      length line $512 hq_out $32767;
-      retain saw_help 0 saw_error 0 saw_warn 0 saw_code 0;
+      length line $512 hq_out $32767 _prev _next $1;
+      retain saw_help 0 saw_error 0 saw_warn 0 saw_code 0 saw_path 0;
       input line $char512.;
       up = upcase(line);
       if index(up, 'MACRO HELP') or index(up, 'SYNTAX') then saw_help=1;
@@ -40,14 +44,29 @@
           index(up, 'UNRESOLVED')) then saw_warn=1;
       if index(up, 'OPTIONS LS=100') or index(up, 'VARINITCHK=') or
          index(up, 'UNAME -N') or index(up, 'PASS HEADER BEGIN') then saw_code=1;
+      /* Drive-letter paths such as c:\ or s:/, and UNC paths such as \\server. */
+      if prxmatch('/(^|[^A-Za-z0-9_])[A-Za-z]:[\\\/]/', line) then saw_path=1;
+      if prxmatch('/\\\\[A-Za-z0-9_.-]/', line) then saw_path=1;
+      /* Backslash path delimiter. Regex escapes such as \d, \w, and \. stay allowed. */
+      do _i = 1 to lengthn(line);
+         if substr(line, _i, 1) = '\' then do;
+            if _i > 1 then _prev = substr(line, _i-1, 1);
+            else _prev = ' ';
+            if _i < lengthn(line) then _next = substr(line, _i+1, 1);
+            else _next = ' ';
+            if indexc(_prev, 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_:')
+               and indexc(_next, 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_')
+            then saw_path=1;
+         end;
+      end;
       if eof then do;
          hq_out = symget('_hq_out');
          if strip(hq_out) ne '' then saw_code=1;
-         if saw_help and not saw_error and not saw_warn and not saw_code then
+         if saw_help and not saw_error and not saw_warn and not saw_code and not saw_path then
             put "NOTE: PASS &macro";
          else
             put "ERROR: FAIL &macro help=" saw_help " error=" saw_error
-                " warn=" saw_warn " code=" saw_code " out=" hq_out;
+                " warn=" saw_warn " code=" saw_code " path=" saw_path " out=" hq_out;
       end;
    run;
 
