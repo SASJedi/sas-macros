@@ -2,8 +2,7 @@
   @file benchmark.sas
   @brief Compares elapsed time, CPU time, and memory for two SAS programs.
   @details Runs each program in a separate SAS process, parses the logs, and
-  reports the results. The current implementation launches SAS with a Windows
-  path and backslash temporary files.
+  reports the results. Windows only: requires SAS 9 on Windows with XCMD.
 
       %benchmark(~/workshop/MyProgram1.sas,~/workshop/MyProgram2.sas,6,Y)
 
@@ -20,7 +19,8 @@
   @li benchmarkreport.sas
   @li passinfo.sas
 
-  @note Call %Benchmark(?) for a short syntax summary in the SAS log.
+  @note Windows only: requires SAS 9 on Windows with XCMD.
+  Call %Benchmark(?) for a short syntax summary in the SAS log.
 
   @version 9.4
   @author Mark Jordan
@@ -37,6 +37,7 @@
    %PUT &MSGTYPE-         Default: 5;
    %PUT &MSGTYPE-     Details=Include detailed data report (Y or N);
    %PUT &MSGTYPE-         Default: N;
+   %PUT &MSGTYPE-  Windows only: requires SAS 9 on Windows with XCMD.;
    %PUT ;
    %PUT &MSGTYPE-  Example:;
    %PUT &MSGTYPE-  Benchmarking a program:;
@@ -119,7 +120,7 @@ options xwait;
    %BenchmarkParse(%qscan(%SUPERQ(ProgramFile2),-1,%str(/\)),%str(&TempPath\test2_&i..log),append=YES)
 %end;
 
-%BenchmarkReport(work.logparse_data,%qscan(%SUPERQ(ProgramFile1),-1,%str(/\)),%qscan(%SUPERQ(ProgramFile2),-1,%str(/\)),%SUPERQ(TimesToRun))
+%BenchmarkReport(work.logparse_data,%qscan(%SUPERQ(ProgramFile1),-1,%str(/\)),%qscan(%SUPERQ(ProgramFile2),-1,%str(/\)),%SUPERQ(TimesToRun),%superq(Details))
 %mend BenchMark;
 
 /* Nested %passinfo definition used by the temporary benchmark programs.

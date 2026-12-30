@@ -88,7 +88,6 @@
       %return;
    %end;
    %let nummem=0;
-   %if %superq(sub)= %then %let sub=Y;
    %let sub=%qupcase(%superq(sub));
    %do n=1 %to %qsysfunc(dnum(&did));
       %let memname=%qsysfunc(dread(&did,&n));

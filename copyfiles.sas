@@ -2,8 +2,8 @@
   @file copyfiles.sas
   @brief Copies files from one directory to another.
   @details Uses %copyfile for each file. If the target directory does not
-  exist, the macro tries to create it. Members with no extension are treated
-  as directories.
+  exist, the macro tries to create it. A member is a directory when DOPEN
+  succeeds on its path.
 
       %copyfiles(~/data/dir1,~/backups/dir1)
       %copyfiles(~/data/mySourceDir,~/data/myTargetDir,NO)
@@ -21,7 +21,7 @@
   @author Mark Jordan
 **/
 %macro copyfiles(srcdir, tgtdir, subdirs)/minoperator;
-	%local nmem numfiles numdir thisext fileref msgtype;
+	%local nmem numfiles numdir thisext fileref msgtype memfilrf memdid;
 	%let msgtype=NOTE;
 
 /****** Begin self-documentation code ********/
@@ -136,17 +136,21 @@
 
 	%do n=1 %to &nmem;
 		%let memname=%qsysfunc(dread(&did,&n));
-		/* If no extension, assume directory */
-		%if %qscan(%superq(memname),-1,.)=%superq(memname) %then
+		%let memfilrf=cfmem;
+		%let rc=%sysfunc(filename(memfilrf,%superq(srcdir)/%superq(memname)));
+		%let memdid=%sysfunc(dopen(&memfilrf));
+		%if &memdid > 0 %then
 			%do;
+				%let rc=%sysfunc(dclose(&memdid));
+				%let rc=%sysfunc(filename(memfilrf));
 				%let numdir=%eval(&numdir+1);
 				%local dir&numdir;
 				%let dir&numdir=%superq(memname);
 				%put NOTE-  dir&numdir=%superq(dir&numdir);
 			%end;
-		/* Otherwise, it is a file */
 		%else
 			%do;
+				%let rc=%sysfunc(filename(memfilrf));
 				%let numfiles=%eval(&numfiles+1);
 				%local mem&numfiles;
 				%let mem&numfiles=%superq(memname);
