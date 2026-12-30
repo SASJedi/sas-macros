@@ -1,12 +1,19 @@
-/***************************************************************************
-  copyfile.sas
-  Purpose: Copy a source file to another location.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %copyfile(?)
- ***************************************************************************/
+/**
+  @file copyfile.sas
+  @brief Copies a source file to another location.
+  @details Uses FILENAME and FCOPY, so XCMD is not required. LOCKDOWN can
+  still disable those functions.
+
+      %copyfile(~/dir1/myfile.sas,~/dir2/newname.sas)
+
+  @param [in] src Full path to the source file. Required.
+  @param [in] tgt Full path to the target file. Required.
+
+  @note Call %copyfile(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro copyfile(src, tgt);
 	%let msgtype=NOTE;
 /****** Begin self-documentation code ********/

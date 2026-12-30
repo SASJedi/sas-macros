@@ -1,12 +1,20 @@
-/***************************************************************************
-  vlabel.sas
-  Purpose: Return a variable label, or the variable name if unlabeled.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %vlabel(?)
- ***************************************************************************/
+/**
+  @file vlabel.sas
+  @brief Returns a variable label, or the variable name if unlabeled.
+  @details Opens the data set and reads the variable label.
+
+      %put %vlabel(sashelp.cars,weight);
+
+  @param [in] dsn Data set name. Required.
+  @param [in] var Variable name whose label is returned. Required.
+
+  @return Variable label, or the variable name if the variable has no label.
+
+  @note Call %vlabel(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro vlabel(dsn,var);
 %let MSGTYPE=NOTE;
 %if %superq(dsn)=? %then %goto Syntax;

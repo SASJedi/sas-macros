@@ -1,12 +1,17 @@
-/***************************************************************************
-  sysinfo.sas
-  Purpose: Report SAS system information.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %sysinfo(?)
- ***************************************************************************/
+/**
+  @file sysinfo.sas
+  @brief Reports SAS system information.
+  @details Writes a system information report.
+
+      %sysinfo()
+
+  @param [in] help Optional. Pass ? to print help. Leave blank to run the report.
+
+  @note Call %sysinfo(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro sysinfo(help);
    %let MSGTYPE=NOTE;
    %if %superq(help)=? %then

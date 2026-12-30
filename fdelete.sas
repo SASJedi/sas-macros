@@ -1,12 +1,17 @@
-/***************************************************************************
-  fdelete.sas
-  Purpose: Delete an external file.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %fdelete(?)
- ***************************************************************************/
+/**
+  @file fdelete.sas
+  @brief Deletes an external file.
+  @details Uses FILENAME and FDELETE.
+
+      %fdelete(~/myfile.txt)
+
+  @param [in] fname Fully qualified file name. Required.
+
+  @note Call %fdelete(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro fdelete(fname);
 %local rc fileref MsgType;
 %let MsgType=NOTE;
@@ -18,7 +23,7 @@
    %put &MsgType- Syntax: %nrstr(%%)&SYSMACRONAME(fname);
    %put &MsgType-    fname:  Fully-qualified file name.;
    %put ;
-   %put &MsgType- Example: %nrstr(%%)&SYSMACRONAME(/home/student/myfile.txt);
+   %put &MsgType- Example: %nrstr(%%)&SYSMACRONAME(~/myfile.txt);
    %put ;
    %put &MsgType- Use ? to print documentation to the SAS log.;
    %put;

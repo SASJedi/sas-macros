@@ -1,12 +1,22 @@
-/***************************************************************************
-  today.sas
-  Purpose: Return today's date in a requested format.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %today(?)
- ***************************************************************************/
+/**
+  @file today.sas
+  @brief Returns today's date in a requested format.
+  @details The default format is DATE9.
+
+      %put %today(MMDDYY10.);
+      %put %today(downame.);
+      %put %today();
+
+  @param [in] fmt Format for the date value. Optional. Default: date9.
+  Pass ? for help.
+
+  @return Today's date in the requested format.
+
+  @note Call %today(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro today(fmt);
    /* If the user requests help, supply documentation in the SAS log */
    %if %superq(fmt)=? %then

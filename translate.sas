@@ -1,12 +1,27 @@
-/***************************************************************************
-  translate.sas
-  Purpose: Translate characters in text, wrapping the SAS TRANSLATE function.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %translate(?)
- ***************************************************************************/
+/**
+  @file translate.sas
+  @brief Translates characters in text, wrapping the SAS TRANSLATE function.
+  @details Each character in from is replaced by the corresponding character in to.
+
+      %put %translate(Mr. Julia,s,r);
+
+  returns Ms. Julia.
+
+      %put %translate(angle,pp,ng);
+
+  returns apple.
+
+  @param [in] text Text to process. Required.
+  @param [in] to Characters that replace the FROM characters. Required.
+  @param [in] from Characters to replace. Required.
+
+  @return Macro-quoted translated text.
+
+  @note Call %translate(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro translate(text,to,from);
    %let MsgType=NOTE;
    %if %superq(text)=? %then %do;

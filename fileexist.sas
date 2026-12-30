@@ -1,12 +1,19 @@
-/***************************************************************************
-  fileexist.sas
-  Purpose: Return 1 if an external file exists, 0 if not.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %fileexist(?)
- ***************************************************************************/
+/**
+  @file fileexist.sas
+  @brief Returns 1 if an external file exists, 0 if not.
+  @details Wraps the SAS FILEEXIST function.
+
+      %put %fileexist(/home/myid/myfile.csv);
+
+  @param [in] fname Fully qualified file name. Required.
+
+  @return 1 if the file exists, otherwise 0.
+
+  @note Call %fileexist(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro fileexist(fname);
    %let type=NOTE;
    %if %superq(fname)=? %then %goto syntax;

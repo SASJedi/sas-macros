@@ -1,12 +1,22 @@
-/***************************************************************************
-  droplist.sas
-  Purpose: Store a delimited list of variables whose values are all missing.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %droplist(?)
- ***************************************************************************/
+/**
+  @file droplist.sas
+  @brief Stores a delimited list of variables whose values are all missing.
+  @details Writes the list to a global macro variable named by listvar.
+
+      %droplist(orion.customer_dim,mylist)
+      %droplist(orion.customer_dim,varlist,C)
+
+  @param [in] dsn Data set name. Required.
+  @param [out] listvar Name of the global macro variable that receives the list. Required.
+  @param [in] delim List delimiter. Optional. S for space (default), C for comma.
+
+  @return Sets the global macro variable named by listvar.
+
+  @note Call %droplist(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro droplist(dsn,listvar,delim);
    %local DropList DS LIB Rows;
    %let MSGTYPE=NOTE;

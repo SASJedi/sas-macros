@@ -1,12 +1,19 @@
-/***************************************************************************
-  getpath.sas
-  Purpose: Return the file system path to the current program file.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %getPath(?)
- ***************************************************************************/
+/**
+  @file getpath.sas
+  @brief Returns the file system path to the current program file.
+  @details Uses the automatic macro variable _SASPROGRAMFILE.
+
+      %put %getPath();
+
+  @param [in] help Optional. Pass ? to print help. Leave blank to return the path.
+
+  @return Directory path of the current program file.
+
+  @note Call %getPath(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro getPath(help);
 %local MsgType fileName myPath;
 %let MsgType=NOTE;

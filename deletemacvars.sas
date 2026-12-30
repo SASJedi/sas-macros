@@ -1,12 +1,22 @@
-/***************************************************************************
-  deletemacvars.sas
-  Purpose: Delete macro variables from the global symbol table.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %deletemacvars(?)
- ***************************************************************************/
+/**
+  @file deletemacvars.sas
+  @brief Deletes macro variables from the global symbol table.
+  @details System macro variables are left in place. If Prefix is blank,
+  every user global macro variable is deleted.
+
+      %deletemacvars(my, )
+      %deletemacvars()
+
+  @param [in] Prefix Starting letters of the macro variables to select.
+  Optional. Blank selects all user global macro variables. Pass ? for help.
+  @param [in] Keep If not blank, keep the variables that match Prefix and
+  delete the others. Optional.
+
+  @note Call %deletemacvars(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro deletemacvars(Prefix,Keep);
 %local UserMacroVariables ls;
 %let MsgType=NOTE;

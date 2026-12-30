@@ -1,12 +1,21 @@
-/***************************************************************************
-  filedate.sas
-  Purpose: Return the date an external file was last modified.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %filedate(?)
- ***************************************************************************/
+/**
+  @file filedate.sas
+  @brief Returns the date an external file was last modified.
+  @details The returned value is a SAS date, formatted with the requested format.
+
+      %put %filedate(~/temp/MyProgram.sas);
+      %put %filedate(/home/myID/myfile.csv,date9.);
+
+  @param [in] fname Fully qualified file name. Required.
+  @param [in] format Format for the returned date. Optional. Default: 5.
+
+  @return Last-modified date of the file.
+
+  @note Call %filedate(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro filedate(fname,format);
    %local fileref rc did n memname didc file dir FileDate type;
    %let type=NOTE;

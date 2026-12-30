@@ -1,12 +1,20 @@
-/***************************************************************************
-  pathname.sas
-  Purpose: Return the system path for a LIBREF or FILEREF.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %pathname(?)
- ***************************************************************************/
+/**
+  @file pathname.sas
+  @brief Returns the system path for a LIBREF or FILEREF.
+  @details If mod is blank, the macro decides whether ref is a libref or a fileref.
+
+      %put %pathname(WORK);
+
+  @param [in] ref A valid LIBREF or FILEREF. Required.
+  @param [in] mod L for LIBREF or F for FILEREF. Optional.
+
+  @return System path assigned to the reference.
+
+  @note Call %pathname(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro pathname(ref,mod);
 %local MSGTYPE path engine;
 %let MSGTYPE=NOTE;

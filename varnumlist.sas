@@ -1,12 +1,20 @@
-/***************************************************************************
-  varnumlist.sas
-  Purpose: Return variable names selected by column number.
-  Created by Mark Jordan
-  Last Modified: 2026-12-30
-  AUTOCALL: yes
-  Dependencies: none
-  Help: %VarNumList(?)
- ***************************************************************************/
+/**
+  @file varnumlist.sas
+  @brief Returns variable names selected by column number.
+  @details Opens the data set and returns the names for the requested columns.
+
+      %put %VarNumList(sashelp.cars,1 2 5);
+
+  @param [in] dsn Fully qualified data set name (LIBREF.DATASET). Required.
+  @param [in] cols Column numbers separated by spaces. Required.
+
+  @return Space-delimited list of variable names.
+
+  @note Call %VarNumList(?) for a short syntax summary in the SAS log.
+
+  @version 9.4
+  @author Mark Jordan
+**/
 %macro VarNumList(dsn,cols);
 %LOCAL DSID RC MSGTYPE VARNUM I ThisName NameList;
 %LET MSGTYPE=NOTE;
