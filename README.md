@@ -56,4 +56,13 @@ Further notes for `%data2datastep`:
 * Data set label is automatically re-created.
 * Only numeric column formats can be re-created; character column formats are ignored.
 
-To check `?` help for every public macro, run `tests/help_question.sas` with this library on SASAUTOS.
+To check `?` help for every public macro, run `tests/help_question.sas` with this library on SASAUTOS. That program also fails a help log that contains a Windows drive-letter path, a UNC path, or a backslash used as a path delimiter.
+
+Some macros now use a Doxygen `/** @file ... **/` header. To check those headers against the macro signature and the `?` help text, set the library folder and run `tests/check_headers.sas`:
+
+```sas
+%let repo=~/sas-macro-test;
+%include "&repo/tests/check_headers.sas";
+```
+
+Files that still use the old header style are reported as `NOTE: NOT CONVERTED`.
