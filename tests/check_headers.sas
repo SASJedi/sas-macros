@@ -5,7 +5,8 @@
   Set repo to the library folder before running this program:
       %let repo=~/sas-macro-test;
 
-  A leading ~/ is expanded with the HOME environment variable.
+  FILENAME resolves a leading ~/ on Viya and Linux, so repo can stay
+  as ~/sas-macro-test.
   Files that still use the old header style are reported as
   NOTE: NOT CONVERTED and are not failures.
  ***************************************************************************/
@@ -17,9 +18,6 @@
       %put ERROR: Set repo to the library folder before running check_headers.sas.;
       %return;
    %end;
-
-   %if %length(%superq(repo))>=2 and %substr(%superq(repo),1,2)=~/ %then
-      %let repo=%sysget(HOME)%substr(%superq(repo),2);
 
    %let n=50;
    %let file1=benchmark.sas;

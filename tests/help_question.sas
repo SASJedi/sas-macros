@@ -9,8 +9,9 @@
   help path emits is captured in _hq_out instead of being executed.
 
   A help log also fails if it contains a drive-letter path such as c:\ or
-  s:/, a UNC path, or a backslash used as a path delimiter. Regex escapes
-  such as \d, \w, and \. are allowed.
+  s:/, a UNC path, or a backslash path with two or more segments of at
+  least two characters, such as temp\test.csv. Regex escapes such as
+  \d\d\d, \w+, and \. are allowed.
  ***************************************************************************/
 
 %macro helpcheck(macro, call);
@@ -33,7 +34,7 @@
 
    data _null_;
       infile _hqlog end=eof truncover;
-      length line $512 hq_out $32767 _prev _next $1;
+      length line $512 hq_out $32767;
       retain saw_help 0 saw_error 0 saw_warn 0 saw_code 0 saw_path 0;
       input line $char512.;
       up = upcase(line);
@@ -47,18 +48,9 @@
       /* Drive-letter paths such as c:\ or s:/, and UNC paths such as \\server. */
       if prxmatch('/(^|[^A-Za-z0-9_])[A-Za-z]:[\\\/]/', line) then saw_path=1;
       if prxmatch('/\\\\[A-Za-z0-9_.-]/', line) then saw_path=1;
-      /* Backslash path delimiter. Regex escapes such as \d, \w, and \. stay allowed. */
-      do _i = 1 to lengthn(line);
-         if substr(line, _i, 1) = '\' then do;
-            if _i > 1 then _prev = substr(line, _i-1, 1);
-            else _prev = ' ';
-            if _i < lengthn(line) then _next = substr(line, _i+1, 1);
-            else _next = ' ';
-            if indexc(_prev, 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_:')
-               and indexc(_next, 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_')
-            then saw_path=1;
-         end;
-      end;
+      /* Backslash path: two or more segments, each at least 2 characters.
+         Regex escapes such as \d\d\d, \w+, and \. do not match. */
+      if prxmatch('/[A-Za-z0-9_.-]{2,}(\\[A-Za-z0-9_.-]{2,})+/', line) then saw_path=1;
       if eof then do;
          hq_out = symget('_hq_out');
          if strip(hq_out) ne '' then saw_code=1;
