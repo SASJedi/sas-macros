@@ -64,7 +64,7 @@ data _null_;
    file "&TempPath\test1.sas";
    if _n_=1 then do;
       PUT "OPTIONS FULLSTIMER NOMPRINT NOSOURCE NOMLOGIC NOSYMBOLGEN SPOOL;";
-      PUT '%PASSINFO';
+      PUT '%PASSINFO()';
    end;
    input;
    put _infile_;
@@ -74,7 +74,7 @@ data _null_;
    file "&TempPath\test2.sas";
    if _n_=1 then do;
       PUT "OPTIONS FULLSTIMER NOMPRINT NOSOURCE NOMLOGIC NOSYMBOLGEN SPOOL;";
-      PUT '%PASSINFO';
+      PUT '%PASSINFO()';
    end;
    input;
    put _infile_;
@@ -112,7 +112,19 @@ options xwait;
 *******************************************************************/
 
 
-%macro passinfo;
+%macro passinfo(help);
+  %if %superq(help)=? %then %do;
+     %put;
+     %put NOTE: &SYSMACRONAME macro help:;
+     %put NOTE- Purpose: Print session information to the SAS log for performance analysis.;
+     %put NOTE- Syntax:  %nrstr(%%)&SYSMACRONAME<(help)>;
+     %put NOTE- help: Optional. Leave blank to run the macro. Use ? for this help.;
+     %put NOTE-       Call with parentheses: %nrstr(%%)&SYSMACRONAME() or %nrstr(%%)&SYSMACRONAME(?);
+     %put NOTE- Example: %nrstr(%%)&SYSMACRONAME();
+     %put NOTE- Use ? to print this help to the SAS log.;
+     %put;
+     %return;
+  %end;
   %if ( &SYSSCP = OS ) %then /* MVS platform */
      %mvsname;
 options VARINITCHK=NOTE;

@@ -2,6 +2,21 @@
   /*  the names of all data sets in a given library */
 
 %macro dsnlist(lib);
+   %local MSGTYPE;
+   %let MSGTYPE=NOTE;
+   %if %superq(lib)=? %then %do;
+%syntax:
+      %put;
+      %put &MSGTYPE: &SYSMACRONAME macro help:;
+      %put &MSGTYPE- Purpose: Create global macro variables DSN1-DSNn and N for the data sets in a library.;
+      %put &MSGTYPE- Syntax:  %nrstr(%%)&SYSMACRONAME(lib);
+      %put &MSGTYPE- lib: Libref whose member names are stored in DSN1-DSNn. Required.;
+      %put &MSGTYPE-      N is set to the number of data sets found.;
+      %put &MSGTYPE- Example: %nrstr(%%)&SYSMACRONAME(sashelp);
+      %put &MSGTYPE- Use ? to print this help to the SAS log.;
+      %put;
+      %return;
+   %end;
    %if %sysfunc(libref(&lib)) ne 0 %then %do;
       %put ERROR: the libref &lib has not been assigned.;
 	  %put ERROR- The macro will stop execution now.;

@@ -1,15 +1,7 @@
 %macro fdelete(fname);
 %local rc fileref MsgType;
 %let MsgType=NOTE;
-%if %superq(fname)= %then %do; 
-   %let MsgType=ERROR;
-   %put;
-   %put &MsgType: &SYSMACRONAME Error:;
-   %put &MsgType- You must supply a fully-qualified file name.;
-   %put;
-   %goto Syntax; 
-%end;
-%if %SUPERQ(dsn)= ? %then %do;
+%if %superq(fname)=? %then %do;
 %Syntax:
    %put;
    %put &MsgType: &SYSMACRONAME documentation:;
@@ -23,6 +15,14 @@
    %put;
    %return;
 %end; 
+%if %superq(fname)= %then %do; 
+   %let MsgType=ERROR;
+   %put;
+   %put &MsgType: &SYSMACRONAME Error:;
+   %put &MsgType- You must supply a fully-qualified file name.;
+   %put;
+   %goto Syntax; 
+%end;
    %let rc=%sysfunc(filename(fileref,%superq(fname)));
    %if not &rc %then %let rc=%sysfunc(fdelete(&fileref));
    %if &rc %then %do;
