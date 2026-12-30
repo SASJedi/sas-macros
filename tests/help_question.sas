@@ -10,22 +10,26 @@
  ***************************************************************************/
 
 %macro helpcheck(macro, call);
-   %local nobs;
    %global _hq_out;
    %let _hq_out=;
+   %let syscc=0;
+   options obs=max replace nosyntaxcheck;
 
    filename _hqlog temp;
    proc printto log=_hqlog new;
    run;
 
-   &call
+   %unquote(&call)
 
    proc printto;
    run;
 
+   /* A failed call can set OBS=0 and skip later DATA steps. */
+   options obs=max replace nosyntaxcheck;
+
    data _null_;
       infile _hqlog end=eof truncover;
-      length line $512;
+      length line $512 hq_out $32767;
       retain saw_help 0 saw_error 0 saw_warn 0 saw_code 0;
       input line $char512.;
       up = upcase(line);
@@ -37,16 +41,19 @@
       if index(up, 'OPTIONS LS=100') or index(up, 'VARINITCHK=') or
          index(up, 'UNAME -N') or index(up, 'PASS HEADER BEGIN') then saw_code=1;
       if eof then do;
-         if symget('_hq_out') ne ' ' and strip(symget('_hq_out')) ne '' then saw_code=1;
+         hq_out = symget('_hq_out');
+         if strip(hq_out) ne '' then saw_code=1;
          if saw_help and not saw_error and not saw_warn and not saw_code then
             put "NOTE: PASS &macro";
          else
             put "ERROR: FAIL &macro help=" saw_help " error=" saw_error
-                " warn=" saw_warn " code=" saw_code " out=" _hq_out;
+                " warn=" saw_warn " code=" saw_code " out=" hq_out;
       end;
    run;
 
    filename _hqlog clear;
+   %let syscc=0;
+   options obs=max replace nosyntaxcheck;
 %mend helpcheck;
 
 %helpcheck(Benchmark, %nrstr(%let _hq_out=%Benchmark(?);));
