@@ -2,7 +2,7 @@
   @file benchmarkparse.sas
   @brief Extracts performance statistics from a SAS log file.
   @details Derived from %LOGPARSE. Designed to be called by %benchmark.
-  APPEND is a positional parameter even though the help syntax shows APPEND=.
+  APPEND is a positional parameter.
 
       %benchmarkparse(MyProgram,~/workshop/MyProgram.log)
 
@@ -28,7 +28,7 @@
          %put &MSGTYPE: &SYSMACRONAME macro help:;
          %Syntax: 
 			%put ;
-         %put &MSGTYPE-  SYNTAX: %nrstr(%%)&SYSMACRONAME(PROGRAM,SASLOG,OUTDS,SYSTEM,PDSLOC,APPEND=);
+         %put &MSGTYPE-  SYNTAX: %nrstr(%%)&SYSMACRONAME(PROGRAM,SASLOG,OUTDS,SYSTEM,PDSLOC,APPEND);
          %put &MSGTYPE-          PROGRAM: Name of the program that produced the log (no path, no extent);
          %put &MSGTYPE-          SASLOG: log file name.  Include path unless on z/OS ;
          %put &MSGTYPE-          OUTDS: output dataset name - default: work.logparse_data;

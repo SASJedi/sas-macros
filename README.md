@@ -52,7 +52,6 @@ Macros with no required inputs still take `?` as the first argument:
 
 Further notes for `%data2datastep`:
 
-* Every FORMAT in the original data must have a corresponding INFORMAT of the same name.
 * Data set label is automatically re-created.
 * Only numeric column formats can be re-created; character column formats are ignored.
 

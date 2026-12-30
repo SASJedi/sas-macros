@@ -44,7 +44,7 @@
    %let MsgType=ERROR;
    %put;
    %put &MsgType: &SYSMACRONAME Error:;
-   %put &MsgType- You must supply the name of the file to be copied.;
+   %put &MsgType- You must supply the name of the file to be moved.;
    %put;
    %goto Syntax; 
 %end;
